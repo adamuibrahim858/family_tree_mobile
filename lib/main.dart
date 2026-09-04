@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'screens/chats/chats_screen.dart';
 import 'screens/documentaries/documentaries_screen.dart';
@@ -11,7 +12,13 @@ import 'screens/persons/persons_screen.dart';
 import 'screens/profile/profile_screen.dart';
 import 'screens/tree/tree_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (e) {
+    debugPrint('Could not load .env file: $e');
+  }
   runApp(const SalmanFamilyApp());
 }
 

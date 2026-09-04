@@ -1,13 +1,14 @@
-// This is a basic Flutter widget test.
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:family_tree_mobile/main.dart';
 
 void main() {
-  testWidgets('Salman Family App smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const SalmanFamilyApp());
+  setUpAll(() {
+    dotenv.testLoad(fileInput: 'API_BASE_URL=https://api.example.com/api');
+  });
 
-    // Verify that the initial route (/home) displays the Home Screen text.
-    expect(find.text('Home Screen'), findsOneWidget);
+  testWidgets('Salman Family App smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(const SalmanFamilyApp());
+    expect(find.text('Salman Family'), findsWidgets);
   });
 }

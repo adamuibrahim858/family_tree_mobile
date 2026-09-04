@@ -101,15 +101,18 @@ class FamilySummaryCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Row(
-                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              memberDetails,
-                              style: const TextStyle(
-                                color: Color(0xFFE8F6EF),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                letterSpacing: -0.1,
+                            Expanded(
+                              child: Text(
+                                memberDetails,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFFE8F6EF),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  letterSpacing: -0.1,
+                                ),
                               ),
                             ),
                           ],
