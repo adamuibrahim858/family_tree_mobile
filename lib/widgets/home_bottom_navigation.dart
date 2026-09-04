@@ -13,48 +13,91 @@ class HomeBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFE8F5E9).withValues(alpha: 0.8),
-            width: 1,
+            color: Color(0xFFEEF2EF),
+            width: 1.2,
           ),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
+            color: Color(0x0A000000),
+            blurRadius: 10,
+            offset: Offset(0, -3),
           ),
         ],
       ),
-      child: NavigationBar(
-        height: 68,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
-        indicatorColor: const Color(0xFFD8F3DC),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined, color: Color(0xFF8E9E99)),
-            selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF2D6A4F)),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.account_tree_outlined, color: Color(0xFF8E9E99)),
-            selectedIcon:
-                Icon(Icons.account_tree_rounded, color: Color(0xFF2D6A4F)),
-            label: 'Tree',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline, color: Color(0xFF8E9E99)),
-            selectedIcon: Icon(Icons.person_rounded, color: Color(0xFF2D6A4F)),
-            label: 'Profile',
-          ),
-        ],
+      child: SafeArea(
+        top: false,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _buildNavItem(
+              index: 0,
+              selectedIcon: Icons.home_rounded,
+              unselectedIcon: Icons.home_outlined,
+              label: 'Home',
+            ),
+            _buildNavItem(
+              index: 1,
+              selectedIcon: Icons.schema_rounded,
+              unselectedIcon: Icons.schema_outlined,
+              label: 'Tree',
+            ),
+            _buildNavItem(
+              index: 2,
+              selectedIcon: Icons.person_rounded,
+              unselectedIcon: Icons.person_outline_rounded,
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavItem({
+    required int index,
+    required IconData selectedIcon,
+    required IconData unselectedIcon,
+    required String label,
+  }) {
+    final isSelected = selectedIndex == index;
+
+    return InkWell(
+      onTap: () => onDestinationSelected(index),
+      borderRadius: BorderRadius.circular(24),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: isSelected
+            ? const EdgeInsets.symmetric(horizontal: 26, vertical: 8)
+            : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFEDF7F2) : Colors.transparent,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isSelected ? selectedIcon : unselectedIcon,
+              color: isSelected ? const Color(0xFF285842) : const Color(0xFF4A5550),
+              size: 22,
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                color: isSelected ? const Color(0xFF285842) : const Color(0xFF4A5550),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

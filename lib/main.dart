@@ -29,9 +29,9 @@ class SalmanFamilyApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF7FAF8),
+        scaffoldBackgroundColor: const Color(0xFFFAFCFA),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF7FAF8),
+          backgroundColor: Color(0xFFFAFCFA),
           elevation: 0,
           scrolledUnderElevation: 0,
         ),

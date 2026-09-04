@@ -42,7 +42,7 @@ rule CXX_EXECUTABLE_LINKER__family_tree_Debug
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = /usr/bin/cmake --regenerate-during-build -S/home/ibrahim/Flutter-Projects/family_tree/linux -B/home/ibrahim/Flutter-Projects/family_tree/build/linux/x64/debug
+  command = /usr/bin/cmake --regenerate-during-build -S/home/ibrahim/Flutter-Projects/family_tree_mobile/linux -B/home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug
   description = Re-running CMake...
   generator = 1
 

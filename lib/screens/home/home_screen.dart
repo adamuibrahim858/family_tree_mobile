@@ -11,67 +11,56 @@ class HomeScreen extends StatelessWidget {
   static const _features = [
     _FeatureItem(
       title: 'Persons',
-      icon: Icons.people_outline,
-      subtitle: 'Family members',
+      icon: Icons.people_outline_rounded,
+      subtitle: 'View and manage family members',
       route: '/persons',
-      iconColor: Color(0xFF2D6A4F),
-      iconBackground: Color(0xFFD8F3DC),
     ),
     _FeatureItem(
       title: 'Histories',
       icon: Icons.menu_book_outlined,
-      subtitle: 'Family stories',
+      subtitle: 'Discover family stories and timeline',
       route: '/histories',
-      iconColor: Color(0xFF805AD5),
-      iconBackground: Color(0xFFEDE9FA),
     ),
     _FeatureItem(
       title: 'Documentaries',
-      icon: Icons.movie_outlined,
-      subtitle: 'Videos & films',
+      icon: Icons.description_outlined,
+      subtitle: 'Store and access important documents',
       route: '/documentaries',
-      iconColor: Color(0xFFDD6B20),
-      iconBackground: Color(0xFFFEEBC8),
     ),
     _FeatureItem(
       title: 'Events',
-      icon: Icons.event_outlined,
-      subtitle: 'Gatherings',
+      icon: Icons.calendar_today_outlined,
+      subtitle: 'View upcoming and past family events',
       route: '/events',
-      iconColor: Color(0xFF2B6CB0),
-      iconBackground: Color(0xFFEBF4FF),
     ),
     _FeatureItem(
       title: 'Galleries',
-      icon: Icons.photo_library_outlined,
-      subtitle: 'Photos & albums',
+      icon: Icons.image_outlined,
+      subtitle: 'Browse family photos and albums',
       route: '/galleries',
-      iconColor: Color(0xFFC05621),
-      iconBackground: Color(0xFFFFF5F0),
     ),
     _FeatureItem(
       title: 'Chats',
-      icon: Icons.chat_bubble_outline,
-      subtitle: 'Family messages',
+      icon: Icons.chat_bubble_outline_rounded,
+      subtitle: 'Connect and chat with family',
       route: '/chats',
-      iconColor: Color(0xFF2C7A7B),
-      iconBackground: Color(0xFFE6FFFA),
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7FAF8),
+      backgroundColor: const Color(0xFFFAFCFA),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 440),
             child: Column(
               children: [
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -82,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                             Navigator.pushNamed(context, '/notifications');
                           },
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
                         FamilySummaryCard(
                           familyName: 'Salman Family',
                           memberDetails: '42 Members • 5 Generations',
@@ -90,16 +79,7 @@ class HomeScreen extends StatelessWidget {
                             Navigator.pushNamed(context, '/tree');
                           },
                         ),
-                        const SizedBox(height: 28),
-                        const Text(
-                          'Explore',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF1E2923),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 18),
                         _buildFeaturesGrid(context),
                       ],
                     ),
@@ -130,9 +110,9 @@ class HomeScreen extends StatelessWidget {
       itemCount: _features.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.05,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
+        childAspectRatio: 1.15,
       ),
       itemBuilder: (context, index) {
         final feature = _features[index];
@@ -140,8 +120,6 @@ class HomeScreen extends StatelessWidget {
           icon: feature.icon,
           title: feature.title,
           subtitle: feature.subtitle,
-          iconColor: feature.iconColor,
-          iconBackground: feature.iconBackground,
           onTap: () => Navigator.pushNamed(context, feature.route),
         );
       },
@@ -149,23 +127,16 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Private data model — lives here since it's HomeScreen-specific
-// ---------------------------------------------------------------------------
 class _FeatureItem {
   final String title;
   final IconData icon;
   final String subtitle;
   final String route;
-  final Color iconColor;
-  final Color iconBackground;
 
   const _FeatureItem({
     required this.title,
     required this.icon,
     required this.subtitle,
     required this.route,
-    required this.iconColor,
-    required this.iconBackground,
   });
 }
