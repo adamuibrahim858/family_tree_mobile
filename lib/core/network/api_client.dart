@@ -29,6 +29,18 @@ class ApiClient {
 
   Dio get dio => _dio;
 
+  /// Returns Dio [Options] with a Bearer token attached when [token] is provided.
+  Options? _authOptions(String? token, {Options? base}) {
+    if (token == null || token.trim().isEmpty) return base;
+    final existing = base?.headers ?? {};
+    return Options(
+      headers: {
+        ...existing,
+        'Authorization': 'Bearer ${token.trim()}',
+      },
+    );
+  }
+
   Future<Response<T>> get<T>(
     String path, {
     Map<String, dynamic>? queryParameters,
@@ -41,6 +53,60 @@ class ApiClient {
       cleanPath,
       queryParameters: queryParameters,
       options: options,
+      cancelToken: cancelToken,
+    );
+  }
+
+  Future<Response<T>> post<T>(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    String? token,
+    CancelToken? cancelToken,
+  }) async {
+    final cleanPath = path.startsWith('/') ? path.substring(1) : path;
+    return await _dio.post<T>(
+      cleanPath,
+      data: data,
+      queryParameters: queryParameters,
+      options: _authOptions(token, base: options),
+      cancelToken: cancelToken,
+    );
+  }
+
+  Future<Response<T>> put<T>(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    String? token,
+    CancelToken? cancelToken,
+  }) async {
+    final cleanPath = path.startsWith('/') ? path.substring(1) : path;
+    return await _dio.put<T>(
+      cleanPath,
+      data: data,
+      queryParameters: queryParameters,
+      options: _authOptions(token, base: options),
+      cancelToken: cancelToken,
+    );
+  }
+
+  Future<Response<T>> delete<T>(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    String? token,
+    CancelToken? cancelToken,
+  }) async {
+    final cleanPath = path.startsWith('/') ? path.substring(1) : path;
+    return await _dio.delete<T>(
+      cleanPath,
+      data: data,
+      queryParameters: queryParameters,
+      options: _authOptions(token, base: options),
       cancelToken: cancelToken,
     );
   }

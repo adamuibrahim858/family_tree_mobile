@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+import 'package:media_kit/media_kit.dart';
+
 import 'screens/chats/chats_screen.dart';
 import 'screens/documentaries/documentaries_screen.dart';
 import 'screens/events/events_screen.dart';
@@ -14,6 +16,7 @@ import 'screens/tree/tree_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
   try {
     await dotenv.load(fileName: '.env');
   } catch (e) {

@@ -37,6 +37,12 @@ dependencies:
   drift: ^2.24.2
   drift_flutter: ^0.2.3
   path_provider: ^2.1.2
+  url_launcher: ^6.3.2
+  youtube_player_iframe: ^6.0.2
+  media_kit: ^1.1.11
+  media_kit_video: ^1.2.5
+  media_kit_libs_video: ^1.0.7
+  youtube_explode_dart: ^3.1.0
 
 dev_dependencies:
   flutter_test:

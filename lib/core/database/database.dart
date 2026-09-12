@@ -1,12 +1,16 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
+import 'package:family_tree_mobile/features/galleries/models/gallery.dart';
+import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 
 import 'event_table.dart';
+import 'gallery_table.dart';
+import 'documentary_table.dart';
 
 part 'database.g.dart';
 
-@DriftDatabase(tables: [Events])
+@DriftDatabase(tables: [Events, Galleries, Documentaries])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e]) : super(e ?? _openConnection());
 
@@ -18,13 +22,32 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
+
+  @override
+  MigrationStrategy get migration {
+    return MigrationStrategy(
+      onCreate: (Migrator m) async {
+        await m.createAll();
+      },
+      onUpgrade: (Migrator m, int from, int to) async {
+        if (from < 2) {
+          // Version 2: add the galleries table
+          await m.createTable(galleries);
+        }
+        if (from < 3) {
+          // Version 3: add the documentaries table
+          await m.createTable(documentaries);
+        }
+      },
+    );
+  }
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'salman_family_events');
   }
 
-  // Database operations for Events
+  // ─── Events ────────────────────────────────────────────────────────────────
 
   Future<List<EventData>> getAllEventRows() {
     return (select(events)..orderBy([(t) => OrderingTerm(expression: t.startsAt, mode: OrderingMode.asc)])).get();
@@ -81,6 +104,151 @@ class AppDatabase extends _$AppDatabase {
   Future<void> clearAllEvents() async {
     await delete(events).go();
   }
+
+  // ─── Galleries ─────────────────────────────────────────────────────────────
+
+  Future<List<GalleryData>> getAllGalleryRows() {
+    return (select(galleries)..orderBy([(t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc)])).get();
+  }
+
+  Future<DateTime?> getLastSyncedTimeForGalleries() async {
+    final query = select(galleries)..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+    query.limit(1);
+    final row = await query.getSingleOrNull();
+    return row?.lastSyncedAt;
+  }
+
+  Future<void> saveGalleries(List<Gallery> newGalleries, DateTime syncTime) async {
+    await batch((batch) {
+      for (final gallery in newGalleries) {
+        batch.insert(
+          galleries,
+          GalleriesCompanion(
+            id: Value(gallery.id),
+            personId: Value(gallery.personId),
+            title: Value(gallery.title),
+            description: Value(gallery.description),
+            coverPhoto: Value(gallery.coverPhoto),
+            photos: Value(gallery.photos),
+            createdAt: Value(gallery.createdAt),
+            updatedAt: Value(gallery.updatedAt),
+            lastSyncedAt: Value(syncTime),
+          ),
+          mode: InsertMode.insertOrReplace,
+        );
+      }
+    });
+  }
+
+  Future<void> removeStaleGalleries(List<int> currentApiIds) async {
+    if (currentApiIds.isEmpty) {
+      await delete(galleries).go();
+    } else {
+      await (delete(galleries)..where((t) => t.id.isNotIn(currentApiIds))).go();
+    }
+  }
+
+  Future<void> clearAllGalleries() async {
+    await delete(galleries).go();
+  }
+
+  // ─── Documentaries ─────────────────────────────────────────────────────────
+
+  Future<List<DocumentaryData>> getAllDocumentaryRows() {
+    return (select(documentaries)
+          ..orderBy([(t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc)]))
+        .get();
+  }
+
+  Future<DocumentaryData?> getDocumentaryRowById(int id) {
+    return (select(documentaries)..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<DateTime?> getLastSyncedTimeForDocumentaries() async {
+    final query = select(documentaries)
+      ..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+    query.limit(1);
+    final row = await query.getSingleOrNull();
+    return row?.lastSyncedAt;
+  }
+
+  Future<void> saveDocumentaries(List<Documentary> docs, DateTime syncTime) async {
+    await batch((batch) {
+      for (final doc in docs) {
+        batch.insert(
+          documentaries,
+          _documentaryToCompanion(doc, syncTime),
+          mode: InsertMode.insertOrReplace,
+        );
+      }
+    });
+  }
+
+  Future<void> saveDocumentary(Documentary doc, DateTime syncTime) async {
+    await into(documentaries).insertOnConflictUpdate(
+      _documentaryToCompanion(doc, syncTime),
+    );
+  }
+
+  Future<void> removeStaleDocumentaries(List<int> currentApiIds) async {
+    if (currentApiIds.isEmpty) {
+      await delete(documentaries).go();
+    } else {
+      await (delete(documentaries)..where((t) => t.id.isNotIn(currentApiIds))).go();
+    }
+  }
+
+  Future<void> deleteDocumentaryById(int id) async {
+    await (delete(documentaries)..where((t) => t.id.equals(id))).go();
+  }
+
+  Future<void> clearAllDocumentaries() async {
+    await delete(documentaries).go();
+  }
+
+  DocumentariesCompanion _documentaryToCompanion(Documentary doc, DateTime syncTime) {
+    return DocumentariesCompanion(
+      id: Value(doc.id),
+      personId: Value(doc.personId),
+      title: Value(doc.title),
+      content: Value(doc.content),
+      photos: Value(doc.photos),
+      videoUrl: Value(doc.videoUrl),
+      status: Value(doc.status),
+      createdAt: Value(doc.createdAt),
+      updatedAt: Value(doc.updatedAt),
+      lastSyncedAt: Value(syncTime),
+    );
+  }
+}
+
+// ─── Model converters ──────────────────────────────────────────────────────
+
+Gallery galleryDataToGallery(GalleryData data) {
+  return Gallery(
+    id: data.id,
+    personId: data.personId,
+    title: data.title,
+    description: data.description,
+    photos: data.photos,
+    coverPhoto: data.coverPhoto,
+    createdAt: data.createdAt,
+    updatedAt: data.updatedAt,
+  );
+}
+
+Documentary documentaryDataToDocumentary(DocumentaryData data) {
+  return Documentary(
+    id: data.id,
+    personId: data.personId,
+    title: data.title,
+    content: data.content,
+    photos: data.photos,
+    videoUrl: data.videoUrl,
+    status: data.status,
+    createdAt: data.createdAt,
+    updatedAt: data.updatedAt,
+  );
 }
 
 Event eventDataToEvent(EventData data) {

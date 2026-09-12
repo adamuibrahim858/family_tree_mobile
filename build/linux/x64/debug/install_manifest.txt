@@ -2,12 +2,14 @@
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/icudtl.dat
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/lib/libflutter_linux_gtk.so
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/lib/libsqlite3_flutter_libs_plugin.so
+/home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/lib/liburl_launcher_linux_plugin.so
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/lib/libdartjni.so
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/assets/images/tree_banner_clean.png
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/assets/images/tree_banner.png
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/assets/images/tree_banner_transparent.png
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/assets/images/tree_logo.png
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/NativeAssetsManifest.json
+/home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/packages/youtube_player_iframe/assets/player.html
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
 /home/ibrahim/Flutter-Projects/family_tree_mobile/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
