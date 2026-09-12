@@ -1,12 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 
 import '../../widgets/family_summary_card.dart';
 import '../../widgets/home_bottom_navigation.dart';
 import '../../widgets/home_feature_card.dart';
 import '../../widgets/home_header.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  final PersonRepository? repository;
+
+  const HomeScreen({super.key, this.repository});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late final PersonRepository _repository;
+  String _userName = 'Family Member';
+  bool _hasProfile = true;
 
   static const _features = [
     _FeatureItem(
@@ -48,6 +60,44 @@ class HomeScreen extends StatelessWidget {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _repository = widget.repository ?? PersonRepository();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      final profile = await _repository.getLocalProfile();
+      if (mounted) {
+        setState(() {
+          if (profile != null) {
+            _userName = profile.firstName.isNotEmpty ? profile.firstName : 'Family Member';
+            _hasProfile = true;
+          } else {
+            _userName = 'Family Member';
+            _hasProfile = false;
+          }
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _userName = 'Family Member';
+          _hasProfile = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _navigateToProfile() async {
+    await Navigator.pushNamed(context, '/profile');
+    if (mounted) {
+      _loadProfile();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFCFA),
@@ -65,12 +115,16 @@ class HomeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         HomeHeader(
-                          userName: 'Ibrahim',
+                          userName: _userName,
                           subtitle: 'Explore your family history',
                           onNotificationTap: () {
                             Navigator.pushNamed(context, '/notifications');
                           },
                         ),
+                        if (!_hasProfile) ...[
+                          const SizedBox(height: 16),
+                          _buildProfileSetupBanner(),
+                        ],
                         const SizedBox(height: 20),
                         FamilySummaryCard(
                           familyName: 'Salman Family',
@@ -91,7 +145,7 @@ class HomeScreen extends StatelessWidget {
                     if (index == 1) {
                       Navigator.pushNamed(context, '/tree');
                     } else if (index == 2) {
-                      Navigator.pushNamed(context, '/profile');
+                      _navigateToProfile();
                     }
                   },
                 ),
@@ -99,6 +153,75 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildProfileSetupBanner() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEDF7F2),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFB7E4C7),
+          width: 1.2,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.person_add_alt_1_rounded,
+              color: Color(0xFF2D6A4F),
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Set Up Your Profile',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1B4332),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Connect with your family records',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[700],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: _navigateToProfile,
+            style: TextButton.styleFrom(
+              backgroundColor: const Color(0xFF2D6A4F),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: const Text(
+              'Get Started',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
       ),
     );
   }

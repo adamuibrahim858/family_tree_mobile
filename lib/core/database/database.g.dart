@@ -2274,12 +2274,2069 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
   }
 }
 
+class $PersonsTable extends Persons with TableInfo<$PersonsTable, PersonData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PersonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _firstNameMeta = const VerificationMeta(
+    'firstName',
+  );
+  @override
+  late final GeneratedColumn<String> firstName = GeneratedColumn<String>(
+    'first_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _middleNameMeta = const VerificationMeta(
+    'middleName',
+  );
+  @override
+  late final GeneratedColumn<String> middleName = GeneratedColumn<String>(
+    'middle_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastNameMeta = const VerificationMeta(
+    'lastName',
+  );
+  @override
+  late final GeneratedColumn<String> lastName = GeneratedColumn<String>(
+    'last_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _genderMeta = const VerificationMeta('gender');
+  @override
+  late final GeneratedColumn<String> gender = GeneratedColumn<String>(
+    'gender',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateOfBirthMeta = const VerificationMeta(
+    'dateOfBirth',
+  );
+  @override
+  late final GeneratedColumn<String> dateOfBirth = GeneratedColumn<String>(
+    'date_of_birth',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dateOfDeathMeta = const VerificationMeta(
+    'dateOfDeath',
+  );
+  @override
+  late final GeneratedColumn<String> dateOfDeath = GeneratedColumn<String>(
+    'date_of_death',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _placeOfBirthMeta = const VerificationMeta(
+    'placeOfBirth',
+  );
+  @override
+  late final GeneratedColumn<String> placeOfBirth = GeneratedColumn<String>(
+    'place_of_birth',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nationalityMeta = const VerificationMeta(
+    'nationality',
+  );
+  @override
+  late final GeneratedColumn<String> nationality = GeneratedColumn<String>(
+    'nationality',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lgaMeta = const VerificationMeta('lga');
+  @override
+  late final GeneratedColumn<String> lga = GeneratedColumn<String>(
+    'lga',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _villageMeta = const VerificationMeta(
+    'village',
+  );
+  @override
+  late final GeneratedColumn<String> village = GeneratedColumn<String>(
+    'village',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _homeAddressMeta = const VerificationMeta(
+    'homeAddress',
+  );
+  @override
+  late final GeneratedColumn<String> homeAddress = GeneratedColumn<String>(
+    'home_address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currentAddressMeta = const VerificationMeta(
+    'currentAddress',
+  );
+  @override
+  late final GeneratedColumn<String> currentAddress = GeneratedColumn<String>(
+    'current_address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _occupationMeta = const VerificationMeta(
+    'occupation',
+  );
+  @override
+  late final GeneratedColumn<String> occupation = GeneratedColumn<String>(
+    'occupation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _companyMeta = const VerificationMeta(
+    'company',
+  );
+  @override
+  late final GeneratedColumn<String> company = GeneratedColumn<String>(
+    'company',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+    'phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _religionMeta = const VerificationMeta(
+    'religion',
+  );
+  @override
+  late final GeneratedColumn<String> religion = GeneratedColumn<String>(
+    'religion',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tribeMeta = const VerificationMeta('tribe');
+  @override
+  late final GeneratedColumn<String> tribe = GeneratedColumn<String>(
+    'tribe',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maritalStatusMeta = const VerificationMeta(
+    'maritalStatus',
+  );
+  @override
+  late final GeneratedColumn<String> maritalStatus = GeneratedColumn<String>(
+    'marital_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bloodGroupMeta = const VerificationMeta(
+    'bloodGroup',
+  );
+  @override
+  late final GeneratedColumn<String> bloodGroup = GeneratedColumn<String>(
+    'blood_group',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _genotypeMeta = const VerificationMeta(
+    'genotype',
+  );
+  @override
+  late final GeneratedColumn<String> genotype = GeneratedColumn<String>(
+    'genotype',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _biographyMeta = const VerificationMeta(
+    'biography',
+  );
+  @override
+  late final GeneratedColumn<String> biography = GeneratedColumn<String>(
+    'biography',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _passportMeta = const VerificationMeta(
+    'passport',
+  );
+  @override
+  late final GeneratedColumn<String> passport = GeneratedColumn<String>(
+    'passport',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fatherIdMeta = const VerificationMeta(
+    'fatherId',
+  );
+  @override
+  late final GeneratedColumn<int> fatherId = GeneratedColumn<int>(
+    'father_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _motherIdMeta = const VerificationMeta(
+    'motherId',
+  );
+  @override
+  late final GeneratedColumn<int> motherId = GeneratedColumn<int>(
+    'mother_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    firstName,
+    middleName,
+    lastName,
+    gender,
+    dateOfBirth,
+    dateOfDeath,
+    placeOfBirth,
+    nationality,
+    state,
+    lga,
+    village,
+    homeAddress,
+    currentAddress,
+    occupation,
+    company,
+    phone,
+    email,
+    religion,
+    tribe,
+    maritalStatus,
+    bloodGroup,
+    genotype,
+    biography,
+    passport,
+    fatherId,
+    motherId,
+    createdBy,
+    status,
+    createdAt,
+    updatedAt,
+    lastSyncedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'persons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PersonData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('first_name')) {
+      context.handle(
+        _firstNameMeta,
+        firstName.isAcceptableOrUnknown(data['first_name']!, _firstNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_firstNameMeta);
+    }
+    if (data.containsKey('middle_name')) {
+      context.handle(
+        _middleNameMeta,
+        middleName.isAcceptableOrUnknown(data['middle_name']!, _middleNameMeta),
+      );
+    }
+    if (data.containsKey('last_name')) {
+      context.handle(
+        _lastNameMeta,
+        lastName.isAcceptableOrUnknown(data['last_name']!, _lastNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lastNameMeta);
+    }
+    if (data.containsKey('gender')) {
+      context.handle(
+        _genderMeta,
+        gender.isAcceptableOrUnknown(data['gender']!, _genderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_genderMeta);
+    }
+    if (data.containsKey('date_of_birth')) {
+      context.handle(
+        _dateOfBirthMeta,
+        dateOfBirth.isAcceptableOrUnknown(
+          data['date_of_birth']!,
+          _dateOfBirthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('date_of_death')) {
+      context.handle(
+        _dateOfDeathMeta,
+        dateOfDeath.isAcceptableOrUnknown(
+          data['date_of_death']!,
+          _dateOfDeathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('place_of_birth')) {
+      context.handle(
+        _placeOfBirthMeta,
+        placeOfBirth.isAcceptableOrUnknown(
+          data['place_of_birth']!,
+          _placeOfBirthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('nationality')) {
+      context.handle(
+        _nationalityMeta,
+        nationality.isAcceptableOrUnknown(
+          data['nationality']!,
+          _nationalityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('lga')) {
+      context.handle(
+        _lgaMeta,
+        lga.isAcceptableOrUnknown(data['lga']!, _lgaMeta),
+      );
+    }
+    if (data.containsKey('village')) {
+      context.handle(
+        _villageMeta,
+        village.isAcceptableOrUnknown(data['village']!, _villageMeta),
+      );
+    }
+    if (data.containsKey('home_address')) {
+      context.handle(
+        _homeAddressMeta,
+        homeAddress.isAcceptableOrUnknown(
+          data['home_address']!,
+          _homeAddressMeta,
+        ),
+      );
+    }
+    if (data.containsKey('current_address')) {
+      context.handle(
+        _currentAddressMeta,
+        currentAddress.isAcceptableOrUnknown(
+          data['current_address']!,
+          _currentAddressMeta,
+        ),
+      );
+    }
+    if (data.containsKey('occupation')) {
+      context.handle(
+        _occupationMeta,
+        occupation.isAcceptableOrUnknown(data['occupation']!, _occupationMeta),
+      );
+    }
+    if (data.containsKey('company')) {
+      context.handle(
+        _companyMeta,
+        company.isAcceptableOrUnknown(data['company']!, _companyMeta),
+      );
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+        _phoneMeta,
+        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
+    if (data.containsKey('religion')) {
+      context.handle(
+        _religionMeta,
+        religion.isAcceptableOrUnknown(data['religion']!, _religionMeta),
+      );
+    }
+    if (data.containsKey('tribe')) {
+      context.handle(
+        _tribeMeta,
+        tribe.isAcceptableOrUnknown(data['tribe']!, _tribeMeta),
+      );
+    }
+    if (data.containsKey('marital_status')) {
+      context.handle(
+        _maritalStatusMeta,
+        maritalStatus.isAcceptableOrUnknown(
+          data['marital_status']!,
+          _maritalStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_maritalStatusMeta);
+    }
+    if (data.containsKey('blood_group')) {
+      context.handle(
+        _bloodGroupMeta,
+        bloodGroup.isAcceptableOrUnknown(data['blood_group']!, _bloodGroupMeta),
+      );
+    }
+    if (data.containsKey('genotype')) {
+      context.handle(
+        _genotypeMeta,
+        genotype.isAcceptableOrUnknown(data['genotype']!, _genotypeMeta),
+      );
+    }
+    if (data.containsKey('biography')) {
+      context.handle(
+        _biographyMeta,
+        biography.isAcceptableOrUnknown(data['biography']!, _biographyMeta),
+      );
+    }
+    if (data.containsKey('passport')) {
+      context.handle(
+        _passportMeta,
+        passport.isAcceptableOrUnknown(data['passport']!, _passportMeta),
+      );
+    }
+    if (data.containsKey('father_id')) {
+      context.handle(
+        _fatherIdMeta,
+        fatherId.isAcceptableOrUnknown(data['father_id']!, _fatherIdMeta),
+      );
+    }
+    if (data.containsKey('mother_id')) {
+      context.handle(
+        _motherIdMeta,
+        motherId.isAcceptableOrUnknown(data['mother_id']!, _motherIdMeta),
+      );
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PersonData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PersonData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      firstName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}first_name'],
+      )!,
+      middleName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}middle_name'],
+      ),
+      lastName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_name'],
+      )!,
+      gender: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gender'],
+      )!,
+      dateOfBirth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_of_birth'],
+      ),
+      dateOfDeath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_of_death'],
+      ),
+      placeOfBirth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place_of_birth'],
+      ),
+      nationality: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nationality'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      ),
+      lga: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lga'],
+      ),
+      village: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}village'],
+      ),
+      homeAddress: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}home_address'],
+      ),
+      currentAddress: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_address'],
+      ),
+      occupation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}occupation'],
+      ),
+      company: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}company'],
+      ),
+      phone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone'],
+      ),
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      ),
+      religion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}religion'],
+      ),
+      tribe: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tribe'],
+      ),
+      maritalStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}marital_status'],
+      )!,
+      bloodGroup: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}blood_group'],
+      ),
+      genotype: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}genotype'],
+      ),
+      biography: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}biography'],
+      ),
+      passport: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}passport'],
+      ),
+      fatherId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}father_id'],
+      ),
+      motherId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mother_id'],
+      ),
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_by'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      ),
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+    );
+  }
+
+  @override
+  $PersonsTable createAlias(String alias) {
+    return $PersonsTable(attachedDatabase, alias);
+  }
+}
+
+class PersonData extends DataClass implements Insertable<PersonData> {
+  final int id;
+  final String? title;
+  final String firstName;
+  final String? middleName;
+  final String lastName;
+  final String gender;
+  final String? dateOfBirth;
+  final String? dateOfDeath;
+  final String? placeOfBirth;
+  final String? nationality;
+  final String? state;
+  final String? lga;
+  final String? village;
+  final String? homeAddress;
+  final String? currentAddress;
+  final String? occupation;
+  final String? company;
+  final String? phone;
+  final String? email;
+  final String? religion;
+  final String? tribe;
+  final String maritalStatus;
+  final String? bloodGroup;
+  final String? genotype;
+  final String? biography;
+  final String? passport;
+  final int? fatherId;
+  final int? motherId;
+  final int? createdBy;
+  final String status;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final DateTime? lastSyncedAt;
+  const PersonData({
+    required this.id,
+    this.title,
+    required this.firstName,
+    this.middleName,
+    required this.lastName,
+    required this.gender,
+    this.dateOfBirth,
+    this.dateOfDeath,
+    this.placeOfBirth,
+    this.nationality,
+    this.state,
+    this.lga,
+    this.village,
+    this.homeAddress,
+    this.currentAddress,
+    this.occupation,
+    this.company,
+    this.phone,
+    this.email,
+    this.religion,
+    this.tribe,
+    required this.maritalStatus,
+    this.bloodGroup,
+    this.genotype,
+    this.biography,
+    this.passport,
+    this.fatherId,
+    this.motherId,
+    this.createdBy,
+    required this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.lastSyncedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    map['first_name'] = Variable<String>(firstName);
+    if (!nullToAbsent || middleName != null) {
+      map['middle_name'] = Variable<String>(middleName);
+    }
+    map['last_name'] = Variable<String>(lastName);
+    map['gender'] = Variable<String>(gender);
+    if (!nullToAbsent || dateOfBirth != null) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth);
+    }
+    if (!nullToAbsent || dateOfDeath != null) {
+      map['date_of_death'] = Variable<String>(dateOfDeath);
+    }
+    if (!nullToAbsent || placeOfBirth != null) {
+      map['place_of_birth'] = Variable<String>(placeOfBirth);
+    }
+    if (!nullToAbsent || nationality != null) {
+      map['nationality'] = Variable<String>(nationality);
+    }
+    if (!nullToAbsent || state != null) {
+      map['state'] = Variable<String>(state);
+    }
+    if (!nullToAbsent || lga != null) {
+      map['lga'] = Variable<String>(lga);
+    }
+    if (!nullToAbsent || village != null) {
+      map['village'] = Variable<String>(village);
+    }
+    if (!nullToAbsent || homeAddress != null) {
+      map['home_address'] = Variable<String>(homeAddress);
+    }
+    if (!nullToAbsent || currentAddress != null) {
+      map['current_address'] = Variable<String>(currentAddress);
+    }
+    if (!nullToAbsent || occupation != null) {
+      map['occupation'] = Variable<String>(occupation);
+    }
+    if (!nullToAbsent || company != null) {
+      map['company'] = Variable<String>(company);
+    }
+    if (!nullToAbsent || phone != null) {
+      map['phone'] = Variable<String>(phone);
+    }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
+    if (!nullToAbsent || religion != null) {
+      map['religion'] = Variable<String>(religion);
+    }
+    if (!nullToAbsent || tribe != null) {
+      map['tribe'] = Variable<String>(tribe);
+    }
+    map['marital_status'] = Variable<String>(maritalStatus);
+    if (!nullToAbsent || bloodGroup != null) {
+      map['blood_group'] = Variable<String>(bloodGroup);
+    }
+    if (!nullToAbsent || genotype != null) {
+      map['genotype'] = Variable<String>(genotype);
+    }
+    if (!nullToAbsent || biography != null) {
+      map['biography'] = Variable<String>(biography);
+    }
+    if (!nullToAbsent || passport != null) {
+      map['passport'] = Variable<String>(passport);
+    }
+    if (!nullToAbsent || fatherId != null) {
+      map['father_id'] = Variable<int>(fatherId);
+    }
+    if (!nullToAbsent || motherId != null) {
+      map['mother_id'] = Variable<int>(motherId);
+    }
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<int>(createdBy);
+    }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || createdAt != null) {
+      map['created_at'] = Variable<DateTime>(createdAt);
+    }
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    return map;
+  }
+
+  PersonsCompanion toCompanion(bool nullToAbsent) {
+    return PersonsCompanion(
+      id: Value(id),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      firstName: Value(firstName),
+      middleName: middleName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(middleName),
+      lastName: Value(lastName),
+      gender: Value(gender),
+      dateOfBirth: dateOfBirth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dateOfBirth),
+      dateOfDeath: dateOfDeath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dateOfDeath),
+      placeOfBirth: placeOfBirth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(placeOfBirth),
+      nationality: nationality == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nationality),
+      state: state == null && nullToAbsent
+          ? const Value.absent()
+          : Value(state),
+      lga: lga == null && nullToAbsent ? const Value.absent() : Value(lga),
+      village: village == null && nullToAbsent
+          ? const Value.absent()
+          : Value(village),
+      homeAddress: homeAddress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(homeAddress),
+      currentAddress: currentAddress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentAddress),
+      occupation: occupation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(occupation),
+      company: company == null && nullToAbsent
+          ? const Value.absent()
+          : Value(company),
+      phone: phone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phone),
+      email: email == null && nullToAbsent
+          ? const Value.absent()
+          : Value(email),
+      religion: religion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(religion),
+      tribe: tribe == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tribe),
+      maritalStatus: Value(maritalStatus),
+      bloodGroup: bloodGroup == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bloodGroup),
+      genotype: genotype == null && nullToAbsent
+          ? const Value.absent()
+          : Value(genotype),
+      biography: biography == null && nullToAbsent
+          ? const Value.absent()
+          : Value(biography),
+      passport: passport == null && nullToAbsent
+          ? const Value.absent()
+          : Value(passport),
+      fatherId: fatherId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fatherId),
+      motherId: motherId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(motherId),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
+      status: Value(status),
+      createdAt: createdAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdAt),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+    );
+  }
+
+  factory PersonData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PersonData(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String?>(json['title']),
+      firstName: serializer.fromJson<String>(json['firstName']),
+      middleName: serializer.fromJson<String?>(json['middleName']),
+      lastName: serializer.fromJson<String>(json['lastName']),
+      gender: serializer.fromJson<String>(json['gender']),
+      dateOfBirth: serializer.fromJson<String?>(json['dateOfBirth']),
+      dateOfDeath: serializer.fromJson<String?>(json['dateOfDeath']),
+      placeOfBirth: serializer.fromJson<String?>(json['placeOfBirth']),
+      nationality: serializer.fromJson<String?>(json['nationality']),
+      state: serializer.fromJson<String?>(json['state']),
+      lga: serializer.fromJson<String?>(json['lga']),
+      village: serializer.fromJson<String?>(json['village']),
+      homeAddress: serializer.fromJson<String?>(json['homeAddress']),
+      currentAddress: serializer.fromJson<String?>(json['currentAddress']),
+      occupation: serializer.fromJson<String?>(json['occupation']),
+      company: serializer.fromJson<String?>(json['company']),
+      phone: serializer.fromJson<String?>(json['phone']),
+      email: serializer.fromJson<String?>(json['email']),
+      religion: serializer.fromJson<String?>(json['religion']),
+      tribe: serializer.fromJson<String?>(json['tribe']),
+      maritalStatus: serializer.fromJson<String>(json['maritalStatus']),
+      bloodGroup: serializer.fromJson<String?>(json['bloodGroup']),
+      genotype: serializer.fromJson<String?>(json['genotype']),
+      biography: serializer.fromJson<String?>(json['biography']),
+      passport: serializer.fromJson<String?>(json['passport']),
+      fatherId: serializer.fromJson<int?>(json['fatherId']),
+      motherId: serializer.fromJson<int?>(json['motherId']),
+      createdBy: serializer.fromJson<int?>(json['createdBy']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAt: serializer.fromJson<DateTime?>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String?>(title),
+      'firstName': serializer.toJson<String>(firstName),
+      'middleName': serializer.toJson<String?>(middleName),
+      'lastName': serializer.toJson<String>(lastName),
+      'gender': serializer.toJson<String>(gender),
+      'dateOfBirth': serializer.toJson<String?>(dateOfBirth),
+      'dateOfDeath': serializer.toJson<String?>(dateOfDeath),
+      'placeOfBirth': serializer.toJson<String?>(placeOfBirth),
+      'nationality': serializer.toJson<String?>(nationality),
+      'state': serializer.toJson<String?>(state),
+      'lga': serializer.toJson<String?>(lga),
+      'village': serializer.toJson<String?>(village),
+      'homeAddress': serializer.toJson<String?>(homeAddress),
+      'currentAddress': serializer.toJson<String?>(currentAddress),
+      'occupation': serializer.toJson<String?>(occupation),
+      'company': serializer.toJson<String?>(company),
+      'phone': serializer.toJson<String?>(phone),
+      'email': serializer.toJson<String?>(email),
+      'religion': serializer.toJson<String?>(religion),
+      'tribe': serializer.toJson<String?>(tribe),
+      'maritalStatus': serializer.toJson<String>(maritalStatus),
+      'bloodGroup': serializer.toJson<String?>(bloodGroup),
+      'genotype': serializer.toJson<String?>(genotype),
+      'biography': serializer.toJson<String?>(biography),
+      'passport': serializer.toJson<String?>(passport),
+      'fatherId': serializer.toJson<int?>(fatherId),
+      'motherId': serializer.toJson<int?>(motherId),
+      'createdBy': serializer.toJson<int?>(createdBy),
+      'status': serializer.toJson<String>(status),
+      'createdAt': serializer.toJson<DateTime?>(createdAt),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+    };
+  }
+
+  PersonData copyWith({
+    int? id,
+    Value<String?> title = const Value.absent(),
+    String? firstName,
+    Value<String?> middleName = const Value.absent(),
+    String? lastName,
+    String? gender,
+    Value<String?> dateOfBirth = const Value.absent(),
+    Value<String?> dateOfDeath = const Value.absent(),
+    Value<String?> placeOfBirth = const Value.absent(),
+    Value<String?> nationality = const Value.absent(),
+    Value<String?> state = const Value.absent(),
+    Value<String?> lga = const Value.absent(),
+    Value<String?> village = const Value.absent(),
+    Value<String?> homeAddress = const Value.absent(),
+    Value<String?> currentAddress = const Value.absent(),
+    Value<String?> occupation = const Value.absent(),
+    Value<String?> company = const Value.absent(),
+    Value<String?> phone = const Value.absent(),
+    Value<String?> email = const Value.absent(),
+    Value<String?> religion = const Value.absent(),
+    Value<String?> tribe = const Value.absent(),
+    String? maritalStatus,
+    Value<String?> bloodGroup = const Value.absent(),
+    Value<String?> genotype = const Value.absent(),
+    Value<String?> biography = const Value.absent(),
+    Value<String?> passport = const Value.absent(),
+    Value<int?> fatherId = const Value.absent(),
+    Value<int?> motherId = const Value.absent(),
+    Value<int?> createdBy = const Value.absent(),
+    String? status,
+    Value<DateTime?> createdAt = const Value.absent(),
+    Value<DateTime?> updatedAt = const Value.absent(),
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+  }) => PersonData(
+    id: id ?? this.id,
+    title: title.present ? title.value : this.title,
+    firstName: firstName ?? this.firstName,
+    middleName: middleName.present ? middleName.value : this.middleName,
+    lastName: lastName ?? this.lastName,
+    gender: gender ?? this.gender,
+    dateOfBirth: dateOfBirth.present ? dateOfBirth.value : this.dateOfBirth,
+    dateOfDeath: dateOfDeath.present ? dateOfDeath.value : this.dateOfDeath,
+    placeOfBirth: placeOfBirth.present ? placeOfBirth.value : this.placeOfBirth,
+    nationality: nationality.present ? nationality.value : this.nationality,
+    state: state.present ? state.value : this.state,
+    lga: lga.present ? lga.value : this.lga,
+    village: village.present ? village.value : this.village,
+    homeAddress: homeAddress.present ? homeAddress.value : this.homeAddress,
+    currentAddress: currentAddress.present
+        ? currentAddress.value
+        : this.currentAddress,
+    occupation: occupation.present ? occupation.value : this.occupation,
+    company: company.present ? company.value : this.company,
+    phone: phone.present ? phone.value : this.phone,
+    email: email.present ? email.value : this.email,
+    religion: religion.present ? religion.value : this.religion,
+    tribe: tribe.present ? tribe.value : this.tribe,
+    maritalStatus: maritalStatus ?? this.maritalStatus,
+    bloodGroup: bloodGroup.present ? bloodGroup.value : this.bloodGroup,
+    genotype: genotype.present ? genotype.value : this.genotype,
+    biography: biography.present ? biography.value : this.biography,
+    passport: passport.present ? passport.value : this.passport,
+    fatherId: fatherId.present ? fatherId.value : this.fatherId,
+    motherId: motherId.present ? motherId.value : this.motherId,
+    createdBy: createdBy.present ? createdBy.value : this.createdBy,
+    status: status ?? this.status,
+    createdAt: createdAt.present ? createdAt.value : this.createdAt,
+    updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+  );
+  PersonData copyWithCompanion(PersonsCompanion data) {
+    return PersonData(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      firstName: data.firstName.present ? data.firstName.value : this.firstName,
+      middleName: data.middleName.present
+          ? data.middleName.value
+          : this.middleName,
+      lastName: data.lastName.present ? data.lastName.value : this.lastName,
+      gender: data.gender.present ? data.gender.value : this.gender,
+      dateOfBirth: data.dateOfBirth.present
+          ? data.dateOfBirth.value
+          : this.dateOfBirth,
+      dateOfDeath: data.dateOfDeath.present
+          ? data.dateOfDeath.value
+          : this.dateOfDeath,
+      placeOfBirth: data.placeOfBirth.present
+          ? data.placeOfBirth.value
+          : this.placeOfBirth,
+      nationality: data.nationality.present
+          ? data.nationality.value
+          : this.nationality,
+      state: data.state.present ? data.state.value : this.state,
+      lga: data.lga.present ? data.lga.value : this.lga,
+      village: data.village.present ? data.village.value : this.village,
+      homeAddress: data.homeAddress.present
+          ? data.homeAddress.value
+          : this.homeAddress,
+      currentAddress: data.currentAddress.present
+          ? data.currentAddress.value
+          : this.currentAddress,
+      occupation: data.occupation.present
+          ? data.occupation.value
+          : this.occupation,
+      company: data.company.present ? data.company.value : this.company,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      email: data.email.present ? data.email.value : this.email,
+      religion: data.religion.present ? data.religion.value : this.religion,
+      tribe: data.tribe.present ? data.tribe.value : this.tribe,
+      maritalStatus: data.maritalStatus.present
+          ? data.maritalStatus.value
+          : this.maritalStatus,
+      bloodGroup: data.bloodGroup.present
+          ? data.bloodGroup.value
+          : this.bloodGroup,
+      genotype: data.genotype.present ? data.genotype.value : this.genotype,
+      biography: data.biography.present ? data.biography.value : this.biography,
+      passport: data.passport.present ? data.passport.value : this.passport,
+      fatherId: data.fatherId.present ? data.fatherId.value : this.fatherId,
+      motherId: data.motherId.present ? data.motherId.value : this.motherId,
+      createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
+      status: data.status.present ? data.status.value : this.status,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PersonData(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('firstName: $firstName, ')
+          ..write('middleName: $middleName, ')
+          ..write('lastName: $lastName, ')
+          ..write('gender: $gender, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('dateOfDeath: $dateOfDeath, ')
+          ..write('placeOfBirth: $placeOfBirth, ')
+          ..write('nationality: $nationality, ')
+          ..write('state: $state, ')
+          ..write('lga: $lga, ')
+          ..write('village: $village, ')
+          ..write('homeAddress: $homeAddress, ')
+          ..write('currentAddress: $currentAddress, ')
+          ..write('occupation: $occupation, ')
+          ..write('company: $company, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('religion: $religion, ')
+          ..write('tribe: $tribe, ')
+          ..write('maritalStatus: $maritalStatus, ')
+          ..write('bloodGroup: $bloodGroup, ')
+          ..write('genotype: $genotype, ')
+          ..write('biography: $biography, ')
+          ..write('passport: $passport, ')
+          ..write('fatherId: $fatherId, ')
+          ..write('motherId: $motherId, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastSyncedAt: $lastSyncedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    title,
+    firstName,
+    middleName,
+    lastName,
+    gender,
+    dateOfBirth,
+    dateOfDeath,
+    placeOfBirth,
+    nationality,
+    state,
+    lga,
+    village,
+    homeAddress,
+    currentAddress,
+    occupation,
+    company,
+    phone,
+    email,
+    religion,
+    tribe,
+    maritalStatus,
+    bloodGroup,
+    genotype,
+    biography,
+    passport,
+    fatherId,
+    motherId,
+    createdBy,
+    status,
+    createdAt,
+    updatedAt,
+    lastSyncedAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PersonData &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.firstName == this.firstName &&
+          other.middleName == this.middleName &&
+          other.lastName == this.lastName &&
+          other.gender == this.gender &&
+          other.dateOfBirth == this.dateOfBirth &&
+          other.dateOfDeath == this.dateOfDeath &&
+          other.placeOfBirth == this.placeOfBirth &&
+          other.nationality == this.nationality &&
+          other.state == this.state &&
+          other.lga == this.lga &&
+          other.village == this.village &&
+          other.homeAddress == this.homeAddress &&
+          other.currentAddress == this.currentAddress &&
+          other.occupation == this.occupation &&
+          other.company == this.company &&
+          other.phone == this.phone &&
+          other.email == this.email &&
+          other.religion == this.religion &&
+          other.tribe == this.tribe &&
+          other.maritalStatus == this.maritalStatus &&
+          other.bloodGroup == this.bloodGroup &&
+          other.genotype == this.genotype &&
+          other.biography == this.biography &&
+          other.passport == this.passport &&
+          other.fatherId == this.fatherId &&
+          other.motherId == this.motherId &&
+          other.createdBy == this.createdBy &&
+          other.status == this.status &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.lastSyncedAt == this.lastSyncedAt);
+}
+
+class PersonsCompanion extends UpdateCompanion<PersonData> {
+  final Value<int> id;
+  final Value<String?> title;
+  final Value<String> firstName;
+  final Value<String?> middleName;
+  final Value<String> lastName;
+  final Value<String> gender;
+  final Value<String?> dateOfBirth;
+  final Value<String?> dateOfDeath;
+  final Value<String?> placeOfBirth;
+  final Value<String?> nationality;
+  final Value<String?> state;
+  final Value<String?> lga;
+  final Value<String?> village;
+  final Value<String?> homeAddress;
+  final Value<String?> currentAddress;
+  final Value<String?> occupation;
+  final Value<String?> company;
+  final Value<String?> phone;
+  final Value<String?> email;
+  final Value<String?> religion;
+  final Value<String?> tribe;
+  final Value<String> maritalStatus;
+  final Value<String?> bloodGroup;
+  final Value<String?> genotype;
+  final Value<String?> biography;
+  final Value<String?> passport;
+  final Value<int?> fatherId;
+  final Value<int?> motherId;
+  final Value<int?> createdBy;
+  final Value<String> status;
+  final Value<DateTime?> createdAt;
+  final Value<DateTime?> updatedAt;
+  final Value<DateTime?> lastSyncedAt;
+  const PersonsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.firstName = const Value.absent(),
+    this.middleName = const Value.absent(),
+    this.lastName = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.dateOfBirth = const Value.absent(),
+    this.dateOfDeath = const Value.absent(),
+    this.placeOfBirth = const Value.absent(),
+    this.nationality = const Value.absent(),
+    this.state = const Value.absent(),
+    this.lga = const Value.absent(),
+    this.village = const Value.absent(),
+    this.homeAddress = const Value.absent(),
+    this.currentAddress = const Value.absent(),
+    this.occupation = const Value.absent(),
+    this.company = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.religion = const Value.absent(),
+    this.tribe = const Value.absent(),
+    this.maritalStatus = const Value.absent(),
+    this.bloodGroup = const Value.absent(),
+    this.genotype = const Value.absent(),
+    this.biography = const Value.absent(),
+    this.passport = const Value.absent(),
+    this.fatherId = const Value.absent(),
+    this.motherId = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+  });
+  PersonsCompanion.insert({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    required String firstName,
+    this.middleName = const Value.absent(),
+    required String lastName,
+    required String gender,
+    this.dateOfBirth = const Value.absent(),
+    this.dateOfDeath = const Value.absent(),
+    this.placeOfBirth = const Value.absent(),
+    this.nationality = const Value.absent(),
+    this.state = const Value.absent(),
+    this.lga = const Value.absent(),
+    this.village = const Value.absent(),
+    this.homeAddress = const Value.absent(),
+    this.currentAddress = const Value.absent(),
+    this.occupation = const Value.absent(),
+    this.company = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.religion = const Value.absent(),
+    this.tribe = const Value.absent(),
+    required String maritalStatus,
+    this.bloodGroup = const Value.absent(),
+    this.genotype = const Value.absent(),
+    this.biography = const Value.absent(),
+    this.passport = const Value.absent(),
+    this.fatherId = const Value.absent(),
+    this.motherId = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    required String status,
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+  }) : firstName = Value(firstName),
+       lastName = Value(lastName),
+       gender = Value(gender),
+       maritalStatus = Value(maritalStatus),
+       status = Value(status);
+  static Insertable<PersonData> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? firstName,
+    Expression<String>? middleName,
+    Expression<String>? lastName,
+    Expression<String>? gender,
+    Expression<String>? dateOfBirth,
+    Expression<String>? dateOfDeath,
+    Expression<String>? placeOfBirth,
+    Expression<String>? nationality,
+    Expression<String>? state,
+    Expression<String>? lga,
+    Expression<String>? village,
+    Expression<String>? homeAddress,
+    Expression<String>? currentAddress,
+    Expression<String>? occupation,
+    Expression<String>? company,
+    Expression<String>? phone,
+    Expression<String>? email,
+    Expression<String>? religion,
+    Expression<String>? tribe,
+    Expression<String>? maritalStatus,
+    Expression<String>? bloodGroup,
+    Expression<String>? genotype,
+    Expression<String>? biography,
+    Expression<String>? passport,
+    Expression<int>? fatherId,
+    Expression<int>? motherId,
+    Expression<int>? createdBy,
+    Expression<String>? status,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? lastSyncedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (firstName != null) 'first_name': firstName,
+      if (middleName != null) 'middle_name': middleName,
+      if (lastName != null) 'last_name': lastName,
+      if (gender != null) 'gender': gender,
+      if (dateOfBirth != null) 'date_of_birth': dateOfBirth,
+      if (dateOfDeath != null) 'date_of_death': dateOfDeath,
+      if (placeOfBirth != null) 'place_of_birth': placeOfBirth,
+      if (nationality != null) 'nationality': nationality,
+      if (state != null) 'state': state,
+      if (lga != null) 'lga': lga,
+      if (village != null) 'village': village,
+      if (homeAddress != null) 'home_address': homeAddress,
+      if (currentAddress != null) 'current_address': currentAddress,
+      if (occupation != null) 'occupation': occupation,
+      if (company != null) 'company': company,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (religion != null) 'religion': religion,
+      if (tribe != null) 'tribe': tribe,
+      if (maritalStatus != null) 'marital_status': maritalStatus,
+      if (bloodGroup != null) 'blood_group': bloodGroup,
+      if (genotype != null) 'genotype': genotype,
+      if (biography != null) 'biography': biography,
+      if (passport != null) 'passport': passport,
+      if (fatherId != null) 'father_id': fatherId,
+      if (motherId != null) 'mother_id': motherId,
+      if (createdBy != null) 'created_by': createdBy,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+    });
+  }
+
+  PersonsCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? title,
+    Value<String>? firstName,
+    Value<String?>? middleName,
+    Value<String>? lastName,
+    Value<String>? gender,
+    Value<String?>? dateOfBirth,
+    Value<String?>? dateOfDeath,
+    Value<String?>? placeOfBirth,
+    Value<String?>? nationality,
+    Value<String?>? state,
+    Value<String?>? lga,
+    Value<String?>? village,
+    Value<String?>? homeAddress,
+    Value<String?>? currentAddress,
+    Value<String?>? occupation,
+    Value<String?>? company,
+    Value<String?>? phone,
+    Value<String?>? email,
+    Value<String?>? religion,
+    Value<String?>? tribe,
+    Value<String>? maritalStatus,
+    Value<String?>? bloodGroup,
+    Value<String?>? genotype,
+    Value<String?>? biography,
+    Value<String?>? passport,
+    Value<int?>? fatherId,
+    Value<int?>? motherId,
+    Value<int?>? createdBy,
+    Value<String>? status,
+    Value<DateTime?>? createdAt,
+    Value<DateTime?>? updatedAt,
+    Value<DateTime?>? lastSyncedAt,
+  }) {
+    return PersonsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      firstName: firstName ?? this.firstName,
+      middleName: middleName ?? this.middleName,
+      lastName: lastName ?? this.lastName,
+      gender: gender ?? this.gender,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      dateOfDeath: dateOfDeath ?? this.dateOfDeath,
+      placeOfBirth: placeOfBirth ?? this.placeOfBirth,
+      nationality: nationality ?? this.nationality,
+      state: state ?? this.state,
+      lga: lga ?? this.lga,
+      village: village ?? this.village,
+      homeAddress: homeAddress ?? this.homeAddress,
+      currentAddress: currentAddress ?? this.currentAddress,
+      occupation: occupation ?? this.occupation,
+      company: company ?? this.company,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      religion: religion ?? this.religion,
+      tribe: tribe ?? this.tribe,
+      maritalStatus: maritalStatus ?? this.maritalStatus,
+      bloodGroup: bloodGroup ?? this.bloodGroup,
+      genotype: genotype ?? this.genotype,
+      biography: biography ?? this.biography,
+      passport: passport ?? this.passport,
+      fatherId: fatherId ?? this.fatherId,
+      motherId: motherId ?? this.motherId,
+      createdBy: createdBy ?? this.createdBy,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (firstName.present) {
+      map['first_name'] = Variable<String>(firstName.value);
+    }
+    if (middleName.present) {
+      map['middle_name'] = Variable<String>(middleName.value);
+    }
+    if (lastName.present) {
+      map['last_name'] = Variable<String>(lastName.value);
+    }
+    if (gender.present) {
+      map['gender'] = Variable<String>(gender.value);
+    }
+    if (dateOfBirth.present) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth.value);
+    }
+    if (dateOfDeath.present) {
+      map['date_of_death'] = Variable<String>(dateOfDeath.value);
+    }
+    if (placeOfBirth.present) {
+      map['place_of_birth'] = Variable<String>(placeOfBirth.value);
+    }
+    if (nationality.present) {
+      map['nationality'] = Variable<String>(nationality.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (lga.present) {
+      map['lga'] = Variable<String>(lga.value);
+    }
+    if (village.present) {
+      map['village'] = Variable<String>(village.value);
+    }
+    if (homeAddress.present) {
+      map['home_address'] = Variable<String>(homeAddress.value);
+    }
+    if (currentAddress.present) {
+      map['current_address'] = Variable<String>(currentAddress.value);
+    }
+    if (occupation.present) {
+      map['occupation'] = Variable<String>(occupation.value);
+    }
+    if (company.present) {
+      map['company'] = Variable<String>(company.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (religion.present) {
+      map['religion'] = Variable<String>(religion.value);
+    }
+    if (tribe.present) {
+      map['tribe'] = Variable<String>(tribe.value);
+    }
+    if (maritalStatus.present) {
+      map['marital_status'] = Variable<String>(maritalStatus.value);
+    }
+    if (bloodGroup.present) {
+      map['blood_group'] = Variable<String>(bloodGroup.value);
+    }
+    if (genotype.present) {
+      map['genotype'] = Variable<String>(genotype.value);
+    }
+    if (biography.present) {
+      map['biography'] = Variable<String>(biography.value);
+    }
+    if (passport.present) {
+      map['passport'] = Variable<String>(passport.value);
+    }
+    if (fatherId.present) {
+      map['father_id'] = Variable<int>(fatherId.value);
+    }
+    if (motherId.present) {
+      map['mother_id'] = Variable<int>(motherId.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PersonsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('firstName: $firstName, ')
+          ..write('middleName: $middleName, ')
+          ..write('lastName: $lastName, ')
+          ..write('gender: $gender, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('dateOfDeath: $dateOfDeath, ')
+          ..write('placeOfBirth: $placeOfBirth, ')
+          ..write('nationality: $nationality, ')
+          ..write('state: $state, ')
+          ..write('lga: $lga, ')
+          ..write('village: $village, ')
+          ..write('homeAddress: $homeAddress, ')
+          ..write('currentAddress: $currentAddress, ')
+          ..write('occupation: $occupation, ')
+          ..write('company: $company, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('religion: $religion, ')
+          ..write('tribe: $tribe, ')
+          ..write('maritalStatus: $maritalStatus, ')
+          ..write('bloodGroup: $bloodGroup, ')
+          ..write('genotype: $genotype, ')
+          ..write('biography: $biography, ')
+          ..write('passport: $passport, ')
+          ..write('fatherId: $fatherId, ')
+          ..write('motherId: $motherId, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastSyncedAt: $lastSyncedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LocalProfilesTable extends LocalProfiles
+    with TableInfo<$LocalProfilesTable, LocalProfileData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _personIdMeta = const VerificationMeta(
+    'personId',
+  );
+  @override
+  late final GeneratedColumn<int> personId = GeneratedColumn<int>(
+    'person_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tokenMeta = const VerificationMeta('token');
+  @override
+  late final GeneratedColumn<String> token = GeneratedColumn<String>(
+    'token',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, personId, token, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalProfileData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('person_id')) {
+      context.handle(
+        _personIdMeta,
+        personId.isAcceptableOrUnknown(data['person_id']!, _personIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_personIdMeta);
+    }
+    if (data.containsKey('token')) {
+      context.handle(
+        _tokenMeta,
+        token.isAcceptableOrUnknown(data['token']!, _tokenMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalProfileData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalProfileData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      personId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}person_id'],
+      )!,
+      token: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}token'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      ),
+    );
+  }
+
+  @override
+  $LocalProfilesTable createAlias(String alias) {
+    return $LocalProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalProfileData extends DataClass
+    implements Insertable<LocalProfileData> {
+  final int id;
+  final int personId;
+  final String? token;
+  final DateTime? updatedAt;
+  const LocalProfileData({
+    required this.id,
+    required this.personId,
+    this.token,
+    this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['person_id'] = Variable<int>(personId);
+    if (!nullToAbsent || token != null) {
+      map['token'] = Variable<String>(token);
+    }
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
+    return map;
+  }
+
+  LocalProfilesCompanion toCompanion(bool nullToAbsent) {
+    return LocalProfilesCompanion(
+      id: Value(id),
+      personId: Value(personId),
+      token: token == null && nullToAbsent
+          ? const Value.absent()
+          : Value(token),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
+    );
+  }
+
+  factory LocalProfileData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalProfileData(
+      id: serializer.fromJson<int>(json['id']),
+      personId: serializer.fromJson<int>(json['personId']),
+      token: serializer.fromJson<String?>(json['token']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'personId': serializer.toJson<int>(personId),
+      'token': serializer.toJson<String?>(token),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
+    };
+  }
+
+  LocalProfileData copyWith({
+    int? id,
+    int? personId,
+    Value<String?> token = const Value.absent(),
+    Value<DateTime?> updatedAt = const Value.absent(),
+  }) => LocalProfileData(
+    id: id ?? this.id,
+    personId: personId ?? this.personId,
+    token: token.present ? token.value : this.token,
+    updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
+  );
+  LocalProfileData copyWithCompanion(LocalProfilesCompanion data) {
+    return LocalProfileData(
+      id: data.id.present ? data.id.value : this.id,
+      personId: data.personId.present ? data.personId.value : this.personId,
+      token: data.token.present ? data.token.value : this.token,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalProfileData(')
+          ..write('id: $id, ')
+          ..write('personId: $personId, ')
+          ..write('token: $token, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, personId, token, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalProfileData &&
+          other.id == this.id &&
+          other.personId == this.personId &&
+          other.token == this.token &&
+          other.updatedAt == this.updatedAt);
+}
+
+class LocalProfilesCompanion extends UpdateCompanion<LocalProfileData> {
+  final Value<int> id;
+  final Value<int> personId;
+  final Value<String?> token;
+  final Value<DateTime?> updatedAt;
+  const LocalProfilesCompanion({
+    this.id = const Value.absent(),
+    this.personId = const Value.absent(),
+    this.token = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  LocalProfilesCompanion.insert({
+    this.id = const Value.absent(),
+    required int personId,
+    this.token = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : personId = Value(personId);
+  static Insertable<LocalProfileData> custom({
+    Expression<int>? id,
+    Expression<int>? personId,
+    Expression<String>? token,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (personId != null) 'person_id': personId,
+      if (token != null) 'token': token,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  LocalProfilesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? personId,
+    Value<String?>? token,
+    Value<DateTime?>? updatedAt,
+  }) {
+    return LocalProfilesCompanion(
+      id: id ?? this.id,
+      personId: personId ?? this.personId,
+      token: token ?? this.token,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (personId.present) {
+      map['person_id'] = Variable<int>(personId.value);
+    }
+    if (token.present) {
+      map['token'] = Variable<String>(token.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalProfilesCompanion(')
+          ..write('id: $id, ')
+          ..write('personId: $personId, ')
+          ..write('token: $token, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $EventsTable events = $EventsTable(this);
   late final $GalleriesTable galleries = $GalleriesTable(this);
   late final $DocumentariesTable documentaries = $DocumentariesTable(this);
+  late final $PersonsTable persons = $PersonsTable(this);
+  late final $LocalProfilesTable localProfiles = $LocalProfilesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2288,6 +4345,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     events,
     galleries,
     documentaries,
+    persons,
+    localProfiles,
   ];
 }
 
@@ -3349,6 +5408,930 @@ typedef $$DocumentariesTableProcessedTableManager =
       DocumentaryData,
       PrefetchHooks Function()
     >;
+typedef $$PersonsTableCreateCompanionBuilder =
+    PersonsCompanion Function({
+      Value<int> id,
+      Value<String?> title,
+      required String firstName,
+      Value<String?> middleName,
+      required String lastName,
+      required String gender,
+      Value<String?> dateOfBirth,
+      Value<String?> dateOfDeath,
+      Value<String?> placeOfBirth,
+      Value<String?> nationality,
+      Value<String?> state,
+      Value<String?> lga,
+      Value<String?> village,
+      Value<String?> homeAddress,
+      Value<String?> currentAddress,
+      Value<String?> occupation,
+      Value<String?> company,
+      Value<String?> phone,
+      Value<String?> email,
+      Value<String?> religion,
+      Value<String?> tribe,
+      required String maritalStatus,
+      Value<String?> bloodGroup,
+      Value<String?> genotype,
+      Value<String?> biography,
+      Value<String?> passport,
+      Value<int?> fatherId,
+      Value<int?> motherId,
+      Value<int?> createdBy,
+      required String status,
+      Value<DateTime?> createdAt,
+      Value<DateTime?> updatedAt,
+      Value<DateTime?> lastSyncedAt,
+    });
+typedef $$PersonsTableUpdateCompanionBuilder =
+    PersonsCompanion Function({
+      Value<int> id,
+      Value<String?> title,
+      Value<String> firstName,
+      Value<String?> middleName,
+      Value<String> lastName,
+      Value<String> gender,
+      Value<String?> dateOfBirth,
+      Value<String?> dateOfDeath,
+      Value<String?> placeOfBirth,
+      Value<String?> nationality,
+      Value<String?> state,
+      Value<String?> lga,
+      Value<String?> village,
+      Value<String?> homeAddress,
+      Value<String?> currentAddress,
+      Value<String?> occupation,
+      Value<String?> company,
+      Value<String?> phone,
+      Value<String?> email,
+      Value<String?> religion,
+      Value<String?> tribe,
+      Value<String> maritalStatus,
+      Value<String?> bloodGroup,
+      Value<String?> genotype,
+      Value<String?> biography,
+      Value<String?> passport,
+      Value<int?> fatherId,
+      Value<int?> motherId,
+      Value<int?> createdBy,
+      Value<String> status,
+      Value<DateTime?> createdAt,
+      Value<DateTime?> updatedAt,
+      Value<DateTime?> lastSyncedAt,
+    });
+
+class $$PersonsTableFilterComposer
+    extends Composer<_$AppDatabase, $PersonsTable> {
+  $$PersonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get firstName => $composableBuilder(
+    column: $table.firstName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get middleName => $composableBuilder(
+    column: $table.middleName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastName => $composableBuilder(
+    column: $table.lastName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateOfDeath => $composableBuilder(
+    column: $table.dateOfDeath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get placeOfBirth => $composableBuilder(
+    column: $table.placeOfBirth,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nationality => $composableBuilder(
+    column: $table.nationality,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lga => $composableBuilder(
+    column: $table.lga,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get village => $composableBuilder(
+    column: $table.village,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get homeAddress => $composableBuilder(
+    column: $table.homeAddress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currentAddress => $composableBuilder(
+    column: $table.currentAddress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get occupation => $composableBuilder(
+    column: $table.occupation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get religion => $composableBuilder(
+    column: $table.religion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tribe => $composableBuilder(
+    column: $table.tribe,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get maritalStatus => $composableBuilder(
+    column: $table.maritalStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bloodGroup => $composableBuilder(
+    column: $table.bloodGroup,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get genotype => $composableBuilder(
+    column: $table.genotype,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get biography => $composableBuilder(
+    column: $table.biography,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get passport => $composableBuilder(
+    column: $table.passport,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fatherId => $composableBuilder(
+    column: $table.fatherId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get motherId => $composableBuilder(
+    column: $table.motherId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PersonsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PersonsTable> {
+  $$PersonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get firstName => $composableBuilder(
+    column: $table.firstName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get middleName => $composableBuilder(
+    column: $table.middleName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastName => $composableBuilder(
+    column: $table.lastName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateOfDeath => $composableBuilder(
+    column: $table.dateOfDeath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get placeOfBirth => $composableBuilder(
+    column: $table.placeOfBirth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nationality => $composableBuilder(
+    column: $table.nationality,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lga => $composableBuilder(
+    column: $table.lga,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get village => $composableBuilder(
+    column: $table.village,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get homeAddress => $composableBuilder(
+    column: $table.homeAddress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currentAddress => $composableBuilder(
+    column: $table.currentAddress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get occupation => $composableBuilder(
+    column: $table.occupation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get religion => $composableBuilder(
+    column: $table.religion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tribe => $composableBuilder(
+    column: $table.tribe,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get maritalStatus => $composableBuilder(
+    column: $table.maritalStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bloodGroup => $composableBuilder(
+    column: $table.bloodGroup,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get genotype => $composableBuilder(
+    column: $table.genotype,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get biography => $composableBuilder(
+    column: $table.biography,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get passport => $composableBuilder(
+    column: $table.passport,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fatherId => $composableBuilder(
+    column: $table.fatherId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get motherId => $composableBuilder(
+    column: $table.motherId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PersonsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PersonsTable> {
+  $$PersonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get firstName =>
+      $composableBuilder(column: $table.firstName, builder: (column) => column);
+
+  GeneratedColumn<String> get middleName => $composableBuilder(
+    column: $table.middleName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastName =>
+      $composableBuilder(column: $table.lastName, builder: (column) => column);
+
+  GeneratedColumn<String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => column);
+
+  GeneratedColumn<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dateOfDeath => $composableBuilder(
+    column: $table.dateOfDeath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get placeOfBirth => $composableBuilder(
+    column: $table.placeOfBirth,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get nationality => $composableBuilder(
+    column: $table.nationality,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get lga =>
+      $composableBuilder(column: $table.lga, builder: (column) => column);
+
+  GeneratedColumn<String> get village =>
+      $composableBuilder(column: $table.village, builder: (column) => column);
+
+  GeneratedColumn<String> get homeAddress => $composableBuilder(
+    column: $table.homeAddress,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currentAddress => $composableBuilder(
+    column: $table.currentAddress,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get occupation => $composableBuilder(
+    column: $table.occupation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get company =>
+      $composableBuilder(column: $table.company, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get religion =>
+      $composableBuilder(column: $table.religion, builder: (column) => column);
+
+  GeneratedColumn<String> get tribe =>
+      $composableBuilder(column: $table.tribe, builder: (column) => column);
+
+  GeneratedColumn<String> get maritalStatus => $composableBuilder(
+    column: $table.maritalStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get bloodGroup => $composableBuilder(
+    column: $table.bloodGroup,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get genotype =>
+      $composableBuilder(column: $table.genotype, builder: (column) => column);
+
+  GeneratedColumn<String> get biography =>
+      $composableBuilder(column: $table.biography, builder: (column) => column);
+
+  GeneratedColumn<String> get passport =>
+      $composableBuilder(column: $table.passport, builder: (column) => column);
+
+  GeneratedColumn<int> get fatherId =>
+      $composableBuilder(column: $table.fatherId, builder: (column) => column);
+
+  GeneratedColumn<int> get motherId =>
+      $composableBuilder(column: $table.motherId, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$PersonsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PersonsTable,
+          PersonData,
+          $$PersonsTableFilterComposer,
+          $$PersonsTableOrderingComposer,
+          $$PersonsTableAnnotationComposer,
+          $$PersonsTableCreateCompanionBuilder,
+          $$PersonsTableUpdateCompanionBuilder,
+          (
+            PersonData,
+            BaseReferences<_$AppDatabase, $PersonsTable, PersonData>,
+          ),
+          PersonData,
+          PrefetchHooks Function()
+        > {
+  $$PersonsTableTableManager(_$AppDatabase db, $PersonsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PersonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PersonsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PersonsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String> firstName = const Value.absent(),
+                Value<String?> middleName = const Value.absent(),
+                Value<String> lastName = const Value.absent(),
+                Value<String> gender = const Value.absent(),
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<String?> dateOfDeath = const Value.absent(),
+                Value<String?> placeOfBirth = const Value.absent(),
+                Value<String?> nationality = const Value.absent(),
+                Value<String?> state = const Value.absent(),
+                Value<String?> lga = const Value.absent(),
+                Value<String?> village = const Value.absent(),
+                Value<String?> homeAddress = const Value.absent(),
+                Value<String?> currentAddress = const Value.absent(),
+                Value<String?> occupation = const Value.absent(),
+                Value<String?> company = const Value.absent(),
+                Value<String?> phone = const Value.absent(),
+                Value<String?> email = const Value.absent(),
+                Value<String?> religion = const Value.absent(),
+                Value<String?> tribe = const Value.absent(),
+                Value<String> maritalStatus = const Value.absent(),
+                Value<String?> bloodGroup = const Value.absent(),
+                Value<String?> genotype = const Value.absent(),
+                Value<String?> biography = const Value.absent(),
+                Value<String?> passport = const Value.absent(),
+                Value<int?> fatherId = const Value.absent(),
+                Value<int?> motherId = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> createdAt = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+              }) => PersonsCompanion(
+                id: id,
+                title: title,
+                firstName: firstName,
+                middleName: middleName,
+                lastName: lastName,
+                gender: gender,
+                dateOfBirth: dateOfBirth,
+                dateOfDeath: dateOfDeath,
+                placeOfBirth: placeOfBirth,
+                nationality: nationality,
+                state: state,
+                lga: lga,
+                village: village,
+                homeAddress: homeAddress,
+                currentAddress: currentAddress,
+                occupation: occupation,
+                company: company,
+                phone: phone,
+                email: email,
+                religion: religion,
+                tribe: tribe,
+                maritalStatus: maritalStatus,
+                bloodGroup: bloodGroup,
+                genotype: genotype,
+                biography: biography,
+                passport: passport,
+                fatherId: fatherId,
+                motherId: motherId,
+                createdBy: createdBy,
+                status: status,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                lastSyncedAt: lastSyncedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                required String firstName,
+                Value<String?> middleName = const Value.absent(),
+                required String lastName,
+                required String gender,
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<String?> dateOfDeath = const Value.absent(),
+                Value<String?> placeOfBirth = const Value.absent(),
+                Value<String?> nationality = const Value.absent(),
+                Value<String?> state = const Value.absent(),
+                Value<String?> lga = const Value.absent(),
+                Value<String?> village = const Value.absent(),
+                Value<String?> homeAddress = const Value.absent(),
+                Value<String?> currentAddress = const Value.absent(),
+                Value<String?> occupation = const Value.absent(),
+                Value<String?> company = const Value.absent(),
+                Value<String?> phone = const Value.absent(),
+                Value<String?> email = const Value.absent(),
+                Value<String?> religion = const Value.absent(),
+                Value<String?> tribe = const Value.absent(),
+                required String maritalStatus,
+                Value<String?> bloodGroup = const Value.absent(),
+                Value<String?> genotype = const Value.absent(),
+                Value<String?> biography = const Value.absent(),
+                Value<String?> passport = const Value.absent(),
+                Value<int?> fatherId = const Value.absent(),
+                Value<int?> motherId = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                required String status,
+                Value<DateTime?> createdAt = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+              }) => PersonsCompanion.insert(
+                id: id,
+                title: title,
+                firstName: firstName,
+                middleName: middleName,
+                lastName: lastName,
+                gender: gender,
+                dateOfBirth: dateOfBirth,
+                dateOfDeath: dateOfDeath,
+                placeOfBirth: placeOfBirth,
+                nationality: nationality,
+                state: state,
+                lga: lga,
+                village: village,
+                homeAddress: homeAddress,
+                currentAddress: currentAddress,
+                occupation: occupation,
+                company: company,
+                phone: phone,
+                email: email,
+                religion: religion,
+                tribe: tribe,
+                maritalStatus: maritalStatus,
+                bloodGroup: bloodGroup,
+                genotype: genotype,
+                biography: biography,
+                passport: passport,
+                fatherId: fatherId,
+                motherId: motherId,
+                createdBy: createdBy,
+                status: status,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                lastSyncedAt: lastSyncedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PersonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PersonsTable,
+      PersonData,
+      $$PersonsTableFilterComposer,
+      $$PersonsTableOrderingComposer,
+      $$PersonsTableAnnotationComposer,
+      $$PersonsTableCreateCompanionBuilder,
+      $$PersonsTableUpdateCompanionBuilder,
+      (PersonData, BaseReferences<_$AppDatabase, $PersonsTable, PersonData>),
+      PersonData,
+      PrefetchHooks Function()
+    >;
+typedef $$LocalProfilesTableCreateCompanionBuilder =
+    LocalProfilesCompanion Function({
+      Value<int> id,
+      required int personId,
+      Value<String?> token,
+      Value<DateTime?> updatedAt,
+    });
+typedef $$LocalProfilesTableUpdateCompanionBuilder =
+    LocalProfilesCompanion Function({
+      Value<int> id,
+      Value<int> personId,
+      Value<String?> token,
+      Value<DateTime?> updatedAt,
+    });
+
+class $$LocalProfilesTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalProfilesTable> {
+  $$LocalProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get personId => $composableBuilder(
+    column: $table.personId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalProfilesTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalProfilesTable> {
+  $$LocalProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get personId => $composableBuilder(
+    column: $table.personId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalProfilesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalProfilesTable> {
+  $$LocalProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get personId =>
+      $composableBuilder(column: $table.personId, builder: (column) => column);
+
+  GeneratedColumn<String> get token =>
+      $composableBuilder(column: $table.token, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$LocalProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalProfilesTable,
+          LocalProfileData,
+          $$LocalProfilesTableFilterComposer,
+          $$LocalProfilesTableOrderingComposer,
+          $$LocalProfilesTableAnnotationComposer,
+          $$LocalProfilesTableCreateCompanionBuilder,
+          $$LocalProfilesTableUpdateCompanionBuilder,
+          (
+            LocalProfileData,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalProfilesTable,
+              LocalProfileData
+            >,
+          ),
+          LocalProfileData,
+          PrefetchHooks Function()
+        > {
+  $$LocalProfilesTableTableManager(_$AppDatabase db, $LocalProfilesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> personId = const Value.absent(),
+                Value<String?> token = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+              }) => LocalProfilesCompanion(
+                id: id,
+                personId: personId,
+                token: token,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int personId,
+                Value<String?> token = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+              }) => LocalProfilesCompanion.insert(
+                id: id,
+                personId: personId,
+                token: token,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalProfilesTable,
+      LocalProfileData,
+      $$LocalProfilesTableFilterComposer,
+      $$LocalProfilesTableOrderingComposer,
+      $$LocalProfilesTableAnnotationComposer,
+      $$LocalProfilesTableCreateCompanionBuilder,
+      $$LocalProfilesTableUpdateCompanionBuilder,
+      (
+        LocalProfileData,
+        BaseReferences<_$AppDatabase, $LocalProfilesTable, LocalProfileData>,
+      ),
+      LocalProfileData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3359,4 +6342,8 @@ class $AppDatabaseManager {
       $$GalleriesTableTableManager(_db, _db.galleries);
   $$DocumentariesTableTableManager get documentaries =>
       $$DocumentariesTableTableManager(_db, _db.documentaries);
+  $$PersonsTableTableManager get persons =>
+      $$PersonsTableTableManager(_db, _db.persons);
+  $$LocalProfilesTableTableManager get localProfiles =>
+      $$LocalProfilesTableTableManager(_db, _db.localProfiles);
 }

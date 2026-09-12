@@ -9,6 +9,7 @@ void main() {
 
   testWidgets('Salman Family App smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const SalmanFamilyApp());
+    await tester.pumpAndSettle();
     expect(find.text('Salman Family'), findsWidgets);
   });
 }
