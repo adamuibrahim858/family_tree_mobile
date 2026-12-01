@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
 import 'package:family_tree_mobile/features/galleries/models/gallery.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
@@ -12,15 +13,28 @@ import 'person_table.dart';
 
 part 'database.g.dart';
 
-@DriftDatabase(tables: [Events, Galleries, Documentaries, Persons, LocalProfiles])
+@DriftDatabase(
+  tables: [Events, Galleries, Documentaries, Persons, LocalProfiles],
+)
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? e]) : super(e ?? _openConnection());
+  final bool _autoSeedPrototype;
+  Future<void>? _seedFuture;
+
+  AppDatabase([QueryExecutor? e, bool? autoSeedPrototype])
+      : _autoSeedPrototype = autoSeedPrototype ?? (e == null),
+        super(e ?? _openConnection());
 
   static AppDatabase? _instance;
 
   static AppDatabase get instance {
     _instance ??= AppDatabase();
     return _instance!;
+  }
+
+  /// Ensures static prototype data is populated once when running the app.
+  Future<void> ensureSeeded() {
+    if (!_autoSeedPrototype) return Future.value();
+    return _seedFuture ??= PrototypeData.seedIfEmpty(this);
   }
 
   @override
@@ -51,17 +65,30 @@ class AppDatabase extends _$AppDatabase {
   }
 
   static QueryExecutor _openConnection() {
-    return driftDatabase(name: 'salman_family_events');
+    return driftDatabase(
+      name: 'salman_family_events',
+      web: DriftWebOptions(
+        sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+        driftWorker: Uri.parse('drift_worker.js'),
+      ),
+    );
   }
 
   // ─── Events ────────────────────────────────────────────────────────────────
 
   Future<List<EventData>> getAllEventRows() {
-    return (select(events)..orderBy([(t) => OrderingTerm(expression: t.startsAt, mode: OrderingMode.asc)])).get();
+    return (select(events)..orderBy([
+          (t) => OrderingTerm(expression: t.startsAt, mode: OrderingMode.asc),
+        ]))
+        .get();
   }
 
   Future<DateTime?> getLastSyncedTime() async {
-    final query = select(events)..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+    final query = select(events)
+      ..orderBy([
+        (t) =>
+            OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc),
+      ]);
     query.limit(1);
     final row = await query.getSingleOrNull();
     return row?.lastSyncedAt;
@@ -115,17 +142,27 @@ class AppDatabase extends _$AppDatabase {
   // ─── Galleries ─────────────────────────────────────────────────────────────
 
   Future<List<GalleryData>> getAllGalleryRows() {
-    return (select(galleries)..orderBy([(t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc)])).get();
+    return (select(galleries)..orderBy([
+          (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
+        ]))
+        .get();
   }
 
   Future<DateTime?> getLastSyncedTimeForGalleries() async {
-    final query = select(galleries)..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+    final query = select(galleries)
+      ..orderBy([
+        (t) =>
+            OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc),
+      ]);
     query.limit(1);
     final row = await query.getSingleOrNull();
     return row?.lastSyncedAt;
   }
 
-  Future<void> saveGalleries(List<Gallery> newGalleries, DateTime syncTime) async {
+  Future<void> saveGalleries(
+    List<Gallery> newGalleries,
+    DateTime syncTime,
+  ) async {
     await batch((batch) {
       for (final gallery in newGalleries) {
         batch.insert(
@@ -162,24 +199,33 @@ class AppDatabase extends _$AppDatabase {
   // ─── Documentaries ─────────────────────────────────────────────────────────
 
   Future<List<DocumentaryData>> getAllDocumentaryRows() {
-    return (select(documentaries)
-          ..orderBy([(t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc)]))
+    return (select(documentaries)..orderBy([
+          (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
+        ]))
         .get();
   }
 
   Future<DocumentaryData?> getDocumentaryRowById(int id) {
-    return (select(documentaries)..where((t) => t.id.equals(id))).getSingleOrNull();
+    return (select(
+      documentaries,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
   Future<DateTime?> getLastSyncedTimeForDocumentaries() async {
     final query = select(documentaries)
-      ..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+      ..orderBy([
+        (t) =>
+            OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc),
+      ]);
     query.limit(1);
     final row = await query.getSingleOrNull();
     return row?.lastSyncedAt;
   }
 
-  Future<void> saveDocumentaries(List<Documentary> docs, DateTime syncTime) async {
+  Future<void> saveDocumentaries(
+    List<Documentary> docs,
+    DateTime syncTime,
+  ) async {
     await batch((batch) {
       for (final doc in docs) {
         batch.insert(
@@ -192,16 +238,18 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> saveDocumentary(Documentary doc, DateTime syncTime) async {
-    await into(documentaries).insertOnConflictUpdate(
-      _documentaryToCompanion(doc, syncTime),
-    );
+    await into(
+      documentaries,
+    ).insertOnConflictUpdate(_documentaryToCompanion(doc, syncTime));
   }
 
   Future<void> removeStaleDocumentaries(List<int> currentApiIds) async {
     if (currentApiIds.isEmpty) {
       await delete(documentaries).go();
     } else {
-      await (delete(documentaries)..where((t) => t.id.isNotIn(currentApiIds))).go();
+      await (delete(
+        documentaries,
+      )..where((t) => t.id.isNotIn(currentApiIds))).go();
     }
   }
 
@@ -213,7 +261,10 @@ class AppDatabase extends _$AppDatabase {
     await delete(documentaries).go();
   }
 
-  DocumentariesCompanion _documentaryToCompanion(Documentary doc, DateTime syncTime) {
+  DocumentariesCompanion _documentaryToCompanion(
+    Documentary doc,
+    DateTime syncTime,
+  ) {
     return DocumentariesCompanion(
       id: Value(doc.id),
       personId: Value(doc.personId),
@@ -231,8 +282,9 @@ class AppDatabase extends _$AppDatabase {
   // ─── Persons ───────────────────────────────────────────────────────────────
 
   Future<List<PersonData>> getAllPersonRows() {
-    return (select(persons)
-          ..orderBy([(t) => OrderingTerm(expression: t.lastName, mode: OrderingMode.asc)]))
+    return (select(persons)..orderBy([
+          (t) => OrderingTerm(expression: t.lastName, mode: OrderingMode.asc),
+        ]))
         .get();
   }
 
@@ -242,7 +294,10 @@ class AppDatabase extends _$AppDatabase {
 
   Future<DateTime?> getLastSyncedTimeForPersons() async {
     final query = select(persons)
-      ..orderBy([(t) => OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc)]);
+      ..orderBy([
+        (t) =>
+            OrderingTerm(expression: t.lastSyncedAt, mode: OrderingMode.desc),
+      ]);
     query.limit(1);
     final row = await query.getSingleOrNull();
     return row?.lastSyncedAt;
@@ -261,9 +316,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> savePerson(Person p, DateTime syncTime) async {
-    await into(persons).insertOnConflictUpdate(
-      _personToCompanion(p, syncTime),
-    );
+    await into(persons).insertOnConflictUpdate(_personToCompanion(p, syncTime));
   }
 
   Future<void> removeStalePersons(List<int> currentApiIds) async {
@@ -383,7 +436,10 @@ Event eventDataToEvent(EventData data) {
     location: data.location,
     status: data.status,
     createdBy: data.createdBy,
-    creator: (data.creatorId != null || data.creatorName != null || data.creatorEmail != null)
+    creator:
+        (data.creatorId != null ||
+            data.creatorName != null ||
+            data.creatorEmail != null)
         ? EventCreator(
             id: data.creatorId ?? 0,
             name: data.creatorName ?? '',
@@ -438,4 +494,3 @@ Person personDataToPerson(PersonData data) {
     updatedAt: data.updatedAt,
   );
 }
-

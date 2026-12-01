@@ -1,53 +1,36 @@
+import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
-import 'package:family_tree_mobile/features/events/services/event_api_service.dart';
 
 class EventRepository {
-  final EventApiService _apiService;
   final AppDatabase _db;
 
-  EventRepository({
-    EventApiService? apiService,
-    AppDatabase? database,
-  })  : _apiService = apiService ?? EventApiService(),
-        _db = database ?? AppDatabase.instance;
+  EventRepository({AppDatabase? database}) : _db = database ?? AppDatabase.instance;
+
+  Future<void> _prepare() => _db.ensureSeeded();
 
   /// Reads events directly from the local SQLite database.
   Future<List<Event>> getCachedEvents() async {
+    await _prepare();
     final rows = await _db.getAllEventRows();
     return rows.map((row) => eventDataToEvent(row)).toList();
   }
 
-  /// Alias for getCachedEvents to ensure UI reads from local database.
-  Future<List<Event>> getEvents() async {
-    return getCachedEvents();
-  }
+  /// Alias for [getCachedEvents].
+  Future<List<Event>> getEvents() => getCachedEvents();
 
-  /// Synchronizes events from the remote API into the local SQLite database.
-  /// 1. Calls GET /api/events
-  /// 2. Saves/updates received events into SQLite
-  /// 3. Removes stale events no longer returned by API
-  /// 4. Updates lastSyncedAt metadata
+  /// Refreshes local prototype events if the database is empty.
   Future<void> syncEvents() async {
-    final remoteEvents = await _apiService.fetchEvents(
-      page: 1,
-      perPage: 100,
-      sortField: 'starts_at',
-      sortDirection: 'asc',
-    );
-
-    final now = DateTime.now();
-
-    // 1. Update / Insert all retrieved events into SQLite
-    await _db.saveEvents(remoteEvents, now);
-
-    // 2. Remove stale events that exist in local DB but not in latest API result
-    final currentApiIds = remoteEvents.map((e) => e.id).toList();
-    await _db.removeStaleEvents(currentApiIds);
+    await _prepare();
+    final existing = await _db.getAllEventRows();
+    if (existing.isEmpty) {
+      await _db.saveEvents(PrototypeData.events, DateTime.now());
+    }
   }
 
-  /// Retrieves the last successful sync timestamp from the local database.
+  /// Retrieves the last local update timestamp.
   Future<DateTime?> getLastSyncedAt() async {
-    return await _db.getLastSyncedTime();
+    await _prepare();
+    return _db.getLastSyncedTime();
   }
 }

@@ -1,6 +1,15 @@
+import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
-import 'package:family_tree_mobile/features/persons/services/person_api_service.dart';
+
+class PersonConflictException implements Exception {
+  final String message;
+
+  const PersonConflictException(this.message);
+
+  @override
+  String toString() => message;
+}
 
 class ProfileSaveResult {
   final Person person;
@@ -15,19 +24,17 @@ class ProfileSaveResult {
 }
 
 class PersonRepository {
-  final PersonApiService _apiService;
   final AppDatabase _db;
 
-  PersonRepository({
-    PersonApiService? apiService,
-    AppDatabase? database,
-  })  : _apiService = apiService ?? PersonApiService(),
-        _db = database ?? AppDatabase.instance;
+  PersonRepository({AppDatabase? database}) : _db = database ?? AppDatabase.instance;
+
+  Future<void> _prepare() => _db.ensureSeeded();
 
   // ─── Local Profile Access ──────────────────────────────────────────────────
 
   /// Returns the locally stored active user profile, or null if none exists.
   Future<Person?> getLocalProfile() async {
+    await _prepare();
     final profileRow = await _db.getLocalProfileRow();
     if (profileRow == null) return null;
 
@@ -39,18 +46,14 @@ class PersonRepository {
 
   /// True if a local profile has been configured.
   Future<bool> hasLocalProfile() async {
+    await _prepare();
     final row = await _db.getLocalProfileRow();
     return row != null;
   }
 
-  /// Returns any saved Bearer token for the local user.
-  Future<String?> getLocalProfileToken() async {
-    final row = await _db.getLocalProfileRow();
-    return row?.token;
-  }
-
   /// Clears the local profile selection.
   Future<void> clearLocalProfile() async {
+    await _prepare();
     await _db.clearLocalProfile();
   }
 
@@ -92,36 +95,24 @@ class PersonRepository {
     return a.isNotEmpty && a == b;
   }
 
-  /// Checks the remote API using the documented `search` filter to detect
-  /// whether a person with the given phone or email already exists.
-  Future<Person?> findDuplicateOnApi({String? phone, String? email}) async {
-    // 1. Check Phone match
-    if (phone != null && phone.trim().isNotEmpty) {
-      final normalized = normalizePhone(phone);
-      final sigDigits = phoneSignificantDigits(normalized);
-      // Query API search with significant phone digits or normalized phone
-      final results = await _apiService.fetchPersons(
-        search: sigDigits.isNotEmpty ? sigDigits : normalized,
-        perPage: 25,
-      );
+  /// Checks local SQLite records to detect whether a person with the given
+  /// phone or email already exists.
+  Future<Person?> findDuplicateLocally({String? phone, String? email}) async {
+    await _prepare();
+    final rows = await _db.getAllPersonRows();
+    final allPersons = rows.map(personDataToPerson).toList();
 
-      for (final p in results) {
+    if (phone != null && phone.trim().isNotEmpty) {
+      for (final p in allPersons) {
         if (isPhoneMatch(p.phone, phone)) {
           return p;
         }
       }
     }
 
-    // 2. Check Email match
     if (email != null && email.trim().isNotEmpty) {
-      final cleanEmail = email.trim().toLowerCase();
-      final results = await _apiService.fetchPersons(
-        search: cleanEmail,
-        perPage: 25,
-      );
-
-      for (final p in results) {
-        if (isEmailMatch(p.email, cleanEmail)) {
+      for (final p in allPersons) {
+        if (isEmailMatch(p.email, email)) {
           return p;
         }
       }
@@ -130,41 +121,51 @@ class PersonRepository {
     return null;
   }
 
-  // ─── First-Time Profile Creation Flow ──────────────────────────────────────
+  Future<int> _nextPersonId() async {
+    final rows = await _db.getAllPersonRows();
+    if (rows.isEmpty) return 1;
+    final maxId = rows.map((r) => r.id).reduce((a, b) => a > b ? a : b);
+    return maxId + 1;
+  }
 
-  /// Handles first-time user profile registration:
-  /// 1. Checks API for existing duplicate by phone or email.
-  /// 2. If duplicate exists, loads existing person record via GET /api/persons/{id}
-  ///    and caches it locally as the active profile.
-  /// 3. If no duplicate exists, creates new person via POST /api/persons and saves locally.
-  Future<ProfileSaveResult> saveInitialProfile(
-    Map<String, dynamic> data, {
-    String? token,
-  }) async {
+  Person _personFromMap(int id, Map<String, dynamic> data, {DateTime? createdAt}) {
+    final now = DateTime.now();
+    return Person.fromJson({
+      ...data,
+      'id': id,
+      'created_at': (createdAt ?? now).toIso8601String(),
+      'updated_at': now.toIso8601String(),
+    });
+  }
+
+  // ─── First-Time Profile & Member Creation (Offline Prototype) ──────────────
+
+  /// Handles first-time user profile setup locally:
+  /// 1. Checks local records for an existing match by phone or email.
+  /// 2. If found, binds that existing person as the active local profile.
+  /// 3. Otherwise creates a new local person and sets it as the active profile.
+  Future<ProfileSaveResult> saveInitialProfile(Map<String, dynamic> data) async {
+    await _prepare();
     final phone = data['phone'] as String?;
     final email = data['email'] as String?;
 
-    // Step 1: Duplicate check
-    final duplicate = await findDuplicateOnApi(phone: phone, email: email);
-
+    final duplicate = await findDuplicateLocally(phone: phone, email: email);
     if (duplicate != null) {
-      // Step 2: Existing person found — load full details
-      final fullPerson = await _apiService.getPersonById(duplicate.id);
-      await _db.savePerson(fullPerson, DateTime.now());
-      await _db.setLocalProfile(fullPerson.id, token: token);
+      await _db.savePerson(duplicate, DateTime.now());
+      await _db.setLocalProfile(duplicate.id);
 
       return ProfileSaveResult(
-        person: fullPerson,
+        person: duplicate,
         wasExistingDuplicate: true,
         message: 'An existing profile was found using your contact information. '
             'We have loaded your family profile.',
       );
     }
 
-    // Step 3: No existing duplicate — create via API
-    final created = await _apiService.createPerson(data, token: token);
+    final id = await _nextPersonId();
+    final created = _personFromMap(id, data);
     await _db.savePerson(created, DateTime.now());
-    await _db.setLocalProfile(created.id, token: token);
+    await _db.setLocalProfile(created.id);
 
     return ProfileSaveResult(
       person: created,
@@ -173,87 +174,88 @@ class PersonRepository {
     );
   }
 
-  // ─── Profile Update Flow ───────────────────────────────────────────────────
-
-  /// Updates an existing profile via PUT /api/persons/{id}:
-  /// Ensures any duplicate match belongs to the same person ID.
-  Future<Person> updateProfile(
-    int currentProfileId,
-    Map<String, dynamic> data, {
-    String? token,
-  }) async {
+  /// Adds a new family member locally without replacing the active user profile.
+  Future<Person> createPerson(Map<String, dynamic> data) async {
+    await _prepare();
     final phone = data['phone'] as String?;
     final email = data['email'] as String?;
 
-    // Check duplicate conflict on remote server
-    final duplicate = await findDuplicateOnApi(phone: phone, email: email);
-    if (duplicate != null && duplicate.id != currentProfileId) {
-      throw PersonApiException(
-        'The phone number or email entered belongs to another registered family member (${duplicate.fullName}).',
-        409,
+    final duplicate = await findDuplicateLocally(phone: phone, email: email);
+    if (duplicate != null) {
+      throw PersonConflictException(
+        'A family member with this phone or email already exists (${duplicate.fullName}).',
       );
     }
 
-    final effectiveToken = token ?? await getLocalProfileToken();
-    final updated = await _apiService.updatePerson(
+    final id = await _nextPersonId();
+    final created = _personFromMap(id, data);
+    await _db.savePerson(created, DateTime.now());
+    return created;
+  }
+
+  /// Updates an existing profile locally, preventing duplicate phone/email conflicts.
+  Future<Person> updateProfile(
+    int currentProfileId,
+    Map<String, dynamic> data,
+  ) async {
+    await _prepare();
+    final phone = data['phone'] as String?;
+    final email = data['email'] as String?;
+
+    final duplicate = await findDuplicateLocally(phone: phone, email: email);
+    if (duplicate != null && duplicate.id != currentProfileId) {
+      throw PersonConflictException(
+        'The phone number or email entered belongs to another registered family member (${duplicate.fullName}).',
+      );
+    }
+
+    final existing = await getCachedPersonById(currentProfileId);
+    final updated = _personFromMap(
       currentProfileId,
       data,
-      token: effectiveToken,
+      createdAt: existing?.createdAt,
     );
 
     await _db.savePerson(updated, DateTime.now());
-    await _db.setLocalProfile(updated.id, token: effectiveToken);
+    await _db.setLocalProfile(updated.id);
     return updated;
   }
 
-  // ─── Profile Synchronization ───────────────────────────────────────────────
-
-  /// Synchronizes the active local profile with the remote backend.
-  /// If the API is unreachable, preserves the existing cached record.
+  /// Refreshes the active local profile from local storage.
   Future<Person?> syncLocalProfile() async {
-    final local = await getLocalProfile();
-    if (local == null) return null;
-
-    final remote = await _apiService.getPersonById(local.id);
-    await _db.savePerson(remote, DateTime.now());
-    return remote;
+    await _prepare();
+    return getLocalProfile();
   }
 
-  // ─── Family Directory / Cached Persons ─────────────────────────────────────
+  // ─── Family Directory / Local Persons ──────────────────────────────────────
 
-  /// Reads all cached family members directly from local SQLite.
+  /// Reads all family members directly from local SQLite.
   Future<List<Person>> getCachedPersons() async {
+    await _prepare();
     final rows = await _db.getAllPersonRows();
     return rows.map(personDataToPerson).toList();
   }
 
-  /// Reads a single cached person from local SQLite.
+  /// Reads a single person from local SQLite.
   Future<Person?> getCachedPersonById(int id) async {
+    await _prepare();
     final row = await _db.getPersonRowById(id);
     return row != null ? personDataToPerson(row) : null;
   }
 
-  /// Synchronizes family members list from API into local database.
-  Future<List<Person>> syncPersons({
-    String? search,
-    String? gender,
-    String? status,
-    int page = 1,
-    int perPage = 50,
-  }) async {
-    final remote = await _apiService.fetchPersons(
-      search: search,
-      gender: gender,
-      status: status,
-      page: page,
-      perPage: perPage,
-    );
-
-    final now = DateTime.now();
-    await _db.savePersons(remote, now);
-    return remote;
+  /// Reloads prototype data into local SQLite if missing and returns all members.
+  Future<List<Person>> syncPersons() async {
+    await _prepare();
+    final existing = await _db.getAllPersonRows();
+    if (existing.isEmpty) {
+      await _db.savePersons(PrototypeData.persons, DateTime.now());
+    }
+    return getCachedPersons();
   }
 
-  /// Returns the timestamp of the last successful person sync.
-  Future<DateTime?> getLastSyncedAt() => _db.getLastSyncedTimeForPersons();
+  /// Returns the timestamp of the last local data update.
+  Future<DateTime?> getLastSyncedAt() async {
+    await _prepare();
+    return _db.getLastSyncedTimeForPersons();
+  }
 }

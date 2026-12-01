@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/galleries/models/gallery.dart';
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 import 'gallery_photo_viewer.dart';
 
 class GalleryCard extends StatelessWidget {
@@ -71,15 +72,16 @@ class GalleryCard extends StatelessWidget {
                     children: [
                       // Cover photo or placeholder
                       (cover != null && cover.isNotEmpty)
-                          ? Image.network(
-                              cover,
+                          ? AppImage(
+                              source: cover,
                               fit: BoxFit.cover,
                               loadingBuilder: (context, child, loadingProgress) {
                                 if (loadingProgress == null) return child;
                                 return _buildPlaceholder(icon: Icons.photo_library_outlined);
                               },
-                              errorBuilder: (_, _, _) =>
-                                  _buildPlaceholder(icon: Icons.broken_image_outlined),
+                              placeholder: _buildPlaceholder(
+                                icon: Icons.broken_image_outlined,
+                              ),
                             )
                           : _buildPlaceholder(icon: Icons.photo_library_outlined),
 

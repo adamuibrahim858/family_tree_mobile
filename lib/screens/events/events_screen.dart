@@ -5,6 +5,7 @@ import 'package:family_tree_mobile/features/events/repositories/event_repository
 import 'package:family_tree_mobile/widgets/events/event_card.dart';
 import 'package:family_tree_mobile/widgets/events/event_empty_state.dart';
 import 'package:family_tree_mobile/widgets/events/event_sync_indicator.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class EventsScreen extends StatefulWidget {
   final EventRepository? repository;
@@ -87,7 +88,7 @@ class _EventsScreenState extends State<EventsScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Events synchronized successfully.'),
+            content: Text('Events refreshed locally.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -160,6 +161,7 @@ class _EventsScreenState extends State<EventsScreen> {
           const SizedBox(width: 8),
         ],
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: SafeArea(
         child: _isLoadingLocal
             ? const Center(

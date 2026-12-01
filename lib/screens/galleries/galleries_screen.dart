@@ -5,6 +5,7 @@ import 'package:family_tree_mobile/features/galleries/repositories/gallery_repos
 import 'package:family_tree_mobile/widgets/galleries/gallery_card.dart';
 import 'package:family_tree_mobile/widgets/galleries/gallery_empty_state.dart';
 import 'package:family_tree_mobile/widgets/galleries/gallery_sync_indicator.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class GalleriesScreen extends StatefulWidget {
   final GalleryRepository? repository;
@@ -87,7 +88,7 @@ class _GalleriesScreenState extends State<GalleriesScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Galleries synchronized successfully.'),
+            content: Text('Galleries refreshed locally.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -161,6 +162,7 @@ class _GalleriesScreenState extends State<GalleriesScreen> {
           const SizedBox(width: 8),
         ],
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: SafeArea(
         child: _isLoadingLocal
             ? const Center(

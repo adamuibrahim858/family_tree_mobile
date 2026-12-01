@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 import 'package:family_tree_mobile/features/documentaries/repositories/documentary_repository.dart';
-import 'package:family_tree_mobile/features/documentaries/services/documentary_api_service.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_form.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class DocumentaryFormScreen extends StatefulWidget {
   final Documentary? initial;
   final DocumentaryRepository? repository;
 
-  const DocumentaryFormScreen({
-    super.key,
-    this.initial,
-    this.repository,
-  });
+  const DocumentaryFormScreen({super.key, this.initial, this.repository});
 
   @override
   State<DocumentaryFormScreen> createState() => _DocumentaryFormScreenState();
@@ -26,18 +21,18 @@ class _DocumentaryFormScreenState extends State<DocumentaryFormScreen> {
   @override
   void initState() {
     super.initState();
-    _repository = widget.repository ?? DocumentaryRepository(database: AppDatabase());
+    _repository = widget.repository ?? DocumentaryRepository();
   }
 
-  Future<void> _handleSubmit(Map<String, dynamic> data, String? token) async {
+  Future<void> _handleSubmit(Map<String, dynamic> data) async {
     setState(() => _isSubmitting = true);
 
     try {
       Documentary saved;
       if (widget.initial == null) {
-        saved = await _repository.createDocumentary(data, token: token);
+        saved = await _repository.createDocumentary(data);
       } else {
-        saved = await _repository.updateDocumentary(widget.initial!.id, data, token: token);
+        saved = await _repository.updateDocumentary(widget.initial!.id, data);
       }
 
       if (!mounted) return;
@@ -54,16 +49,9 @@ class _DocumentaryFormScreenState extends State<DocumentaryFormScreen> {
       Navigator.of(context).pop(saved);
     } catch (e) {
       if (!mounted) return;
-      String errorMsg = 'Failed to save documentary';
-      if (e is DocumentaryApiException) {
-        errorMsg = e.message;
-      } else {
-        errorMsg = e.toString();
-      }
-
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(errorMsg),
+          content: Text('Failed to save documentary: $e'),
           backgroundColor: Colors.red[700],
         ),
       );
@@ -93,6 +81,7 @@ class _DocumentaryFormScreenState extends State<DocumentaryFormScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: DocumentaryForm(
         initial: widget.initial,
         isSubmitting: _isSubmitting,

@@ -38,7 +38,7 @@ class EventSyncIndicator extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              isSyncing ? 'Synchronizing events from server...' : syncText,
+              isSyncing ? 'Refreshing local events...' : syncText,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: isSyncing ? FontWeight.w600 : FontWeight.normal,
@@ -61,21 +61,21 @@ class EventSyncIndicator extends StatelessWidget {
   }
 
   String _getSyncText(DateTime? syncTime) {
-    if (syncTime == null) return 'Not synced yet';
+    if (syncTime == null) return 'Local Prototype Data';
 
     final now = DateTime.now();
     final difference = now.difference(syncTime);
 
     if (difference.inSeconds < 60) {
-      return 'Last synced: Just now';
+      return 'Local data: Just now';
     } else if (difference.inMinutes < 60) {
-      return 'Last synced: ${difference.inMinutes}m ago';
+      return 'Local data: ${difference.inMinutes}m ago';
     } else if (syncTime.year == now.year &&
         syncTime.month == now.month &&
         syncTime.day == now.day) {
-      return 'Last synced: Today, ${_formatTime(syncTime)}';
+      return 'Local data: Today, ${_formatTime(syncTime)}';
     } else {
-      return 'Last synced: ${_formatDate(syncTime)}, ${_formatTime(syncTime)}';
+      return 'Local data: ${_formatDate(syncTime)}, ${_formatTime(syncTime)}';
     }
   }
 

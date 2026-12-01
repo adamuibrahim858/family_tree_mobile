@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 
 class GalleryPhotoViewer extends StatefulWidget {
   final String title;
@@ -100,8 +101,8 @@ class _GalleryPhotoViewerState extends State<GalleryPhotoViewer> {
             minScale: 0.8,
             maxScale: 4.0,
             child: Center(
-              child: Image.network(
-                photoUrl,
+              child: AppImage(
+                source: photoUrl,
                 fit: BoxFit.contain,
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) return child;
@@ -114,28 +115,26 @@ class _GalleryPhotoViewerState extends State<GalleryPhotoViewer> {
                     ),
                   );
                 },
-                errorBuilder: (context, error, stackTrace) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.broken_image_outlined,
-                          size: 64,
-                          color: Colors.white.withValues(alpha: 0.5),
+                placeholder: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.broken_image_outlined,
+                        size: 64,
+                        color: Colors.white.withValues(alpha: 0.5),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Unable to load image',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.7),
+                          fontSize: 14,
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Unable to load image',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           );

@@ -8,18 +8,14 @@
       "version": "1.0.0+1",
       "dependencies": [
         "cupertino_icons",
-        "dio",
         "drift",
         "drift_flutter",
         "flutter",
-        "flutter_dotenv",
         "media_kit",
         "media_kit_libs_video",
         "media_kit_video",
         "path_provider",
-        "url_launcher",
-        "youtube_explode_dart",
-        "youtube_player_iframe"
+        "url_launcher"
       ],
       "devDependencies": [
         "build_runner",
@@ -120,24 +116,6 @@
       ]
     },
     {
-      "name": "youtube_explode_dart",
-      "version": "3.1.0",
-      "dependencies": [
-        "collection",
-        "crypto",
-        "freezed_annotation",
-        "html",
-        "http",
-        "http_parser",
-        "json_annotation",
-        "logging",
-        "meta",
-        "path",
-        "unicode",
-        "xml"
-      ]
-    },
-    {
       "name": "media_kit_libs_video",
       "version": "1.0.7",
       "dependencies": [
@@ -179,19 +157,6 @@
         "uri_parser",
         "uuid",
         "web"
-      ]
-    },
-    {
-      "name": "youtube_player_iframe",
-      "version": "6.0.2",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "url_launcher",
-        "webview_flutter",
-        "webview_flutter_android",
-        "webview_flutter_wkwebview",
-        "youtube_player_iframe_web"
       ]
     },
     {
@@ -246,26 +211,6 @@
         "stack_trace",
         "stream_channel",
         "web"
-      ]
-    },
-    {
-      "name": "dio",
-      "version": "5.11.1",
-      "dependencies": [
-        "async",
-        "collection",
-        "dio_web_adapter",
-        "http_parser",
-        "meta",
-        "mime",
-        "path"
-      ]
-    },
-    {
-      "name": "flutter_dotenv",
-      "version": "5.2.1",
-      "dependencies": [
-        "flutter"
       ]
     },
     {
@@ -373,7 +318,7 @@
     },
     {
       "name": "meta",
-      "version": "1.18.0",
+      "version": "1.19.0",
       "dependencies": []
     },
     {
@@ -640,7 +585,7 @@
     },
     {
       "name": "vector_math",
-      "version": "2.2.0",
+      "version": "2.4.4",
       "dependencies": []
     },
     {
@@ -665,7 +610,7 @@
     },
     {
       "name": "matcher",
-      "version": "0.12.19",
+      "version": "0.12.20",
       "dependencies": [
         "async",
         "meta",
@@ -676,7 +621,7 @@
     },
     {
       "name": "test_api",
-      "version": "0.7.11",
+      "version": "0.7.12",
       "dependencies": [
         "async",
         "boolean_selector",
@@ -687,60 +632,6 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
-      ]
-    },
-    {
-      "name": "unicode",
-      "version": "1.1.9",
-      "dependencies": [
-        "archive",
-        "simple_sparse_list"
-      ]
-    },
-    {
-      "name": "xml",
-      "version": "6.6.1",
-      "dependencies": [
-        "collection",
-        "meta",
-        "petitparser"
-      ]
-    },
-    {
-      "name": "http_parser",
-      "version": "4.1.2",
-      "dependencies": [
-        "collection",
-        "source_span",
-        "string_scanner",
-        "typed_data"
-      ]
-    },
-    {
-      "name": "http",
-      "version": "1.6.0",
-      "dependencies": [
-        "async",
-        "http_parser",
-        "meta",
-        "web"
-      ]
-    },
-    {
-      "name": "html",
-      "version": "0.15.7",
-      "dependencies": [
-        "csslib",
-        "source_span"
-      ]
-    },
-    {
-      "name": "freezed_annotation",
-      "version": "3.1.0",
-      "dependencies": [
-        "collection",
-        "json_annotation",
-        "meta"
       ]
     },
     {
@@ -871,42 +762,13 @@
       ]
     },
     {
-      "name": "youtube_player_iframe_web",
-      "version": "3.1.3",
+      "name": "http",
+      "version": "1.6.0",
       "dependencies": [
-        "flutter",
-        "flutter_web_plugins",
-        "web",
-        "webview_flutter_platform_interface"
-      ]
-    },
-    {
-      "name": "webview_flutter_wkwebview",
-      "version": "3.26.1",
-      "dependencies": [
-        "flutter",
+        "async",
+        "http_parser",
         "meta",
-        "path",
-        "webview_flutter_platform_interface"
-      ]
-    },
-    {
-      "name": "webview_flutter_android",
-      "version": "4.14.1",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "webview_flutter_platform_interface"
-      ]
-    },
-    {
-      "name": "webview_flutter",
-      "version": "4.14.1",
-      "dependencies": [
-        "flutter",
-        "webview_flutter_android",
-        "webview_flutter_platform_interface",
-        "webview_flutter_wkwebview"
+        "web"
       ]
     },
     {
@@ -1030,16 +892,6 @@
       ]
     },
     {
-      "name": "dio_web_adapter",
-      "version": "2.2.2",
-      "dependencies": [
-        "dio",
-        "http_parser",
-        "meta",
-        "web"
-      ]
-    },
-    {
       "name": "sky_engine",
       "version": "0.0.0",
       "dependencies": []
@@ -1061,6 +913,16 @@
       "version": "1.0.1",
       "dependencies": [
         "web"
+      ]
+    },
+    {
+      "name": "http_parser",
+      "version": "4.1.2",
+      "dependencies": [
+        "collection",
+        "source_span",
+        "string_scanner",
+        "typed_data"
       ]
     },
     {
@@ -1150,34 +1012,6 @@
       ]
     },
     {
-      "name": "simple_sparse_list",
-      "version": "0.1.4",
-      "dependencies": []
-    },
-    {
-      "name": "archive",
-      "version": "4.2.0",
-      "dependencies": [
-        "path",
-        "posix"
-      ]
-    },
-    {
-      "name": "petitparser",
-      "version": "7.0.2",
-      "dependencies": [
-        "collection",
-        "meta"
-      ]
-    },
-    {
-      "name": "csslib",
-      "version": "1.0.2",
-      "dependencies": [
-        "source_span"
-      ]
-    },
-    {
       "name": "package_info_plus",
       "version": "10.2.1",
       "dependencies": [
@@ -1229,12 +1063,11 @@
       ]
     },
     {
-      "name": "webview_flutter_platform_interface",
-      "version": "2.15.1",
+      "name": "archive",
+      "version": "4.2.0",
       "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
+        "path",
+        "posix"
       ]
     },
     {
@@ -1291,15 +1124,6 @@
       "dependencies": []
     },
     {
-      "name": "posix",
-      "version": "6.5.2",
-      "dependencies": [
-        "ffi",
-        "meta",
-        "path"
-      ]
-    },
-    {
       "name": "package_info_plus_platform_interface",
       "version": "4.1.0",
       "dependencies": [
@@ -1309,10 +1133,28 @@
       ]
     },
     {
+      "name": "xml",
+      "version": "6.6.1",
+      "dependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ]
+    },
+    {
       "name": "ffi_leak_tracker",
       "version": "0.1.2",
       "dependencies": [
         "ffi"
+      ]
+    },
+    {
+      "name": "posix",
+      "version": "6.5.2",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "path"
       ]
     },
     {
@@ -1341,6 +1183,14 @@
       "version": "1.0.0",
       "dependencies": [
         "path"
+      ]
+    },
+    {
+      "name": "petitparser",
+      "version": "7.0.2",
+      "dependencies": [
+        "collection",
+        "meta"
       ]
     },
     {

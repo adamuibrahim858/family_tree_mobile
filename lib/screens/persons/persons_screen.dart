@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 import 'package:family_tree_mobile/screens/profile/profile_form_screen.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 import 'package:family_tree_mobile/widgets/profile/profile_avatar.dart';
 
 class PersonsScreen extends StatefulWidget {
@@ -93,7 +94,7 @@ class _PersonsScreenState extends State<PersonsScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Family members synchronized successfully.'),
+            content: Text('Family members refreshed locally.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -323,6 +324,7 @@ class _PersonsScreenState extends State<PersonsScreen> {
         tooltip: 'Add Family Member',
         child: const Icon(Icons.person_add_outlined),
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: SafeArea(
         child: Column(
           children: [

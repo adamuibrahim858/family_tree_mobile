@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
-import 'package:family_tree_mobile/features/persons/services/person_api_service.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class ProfileFormScreen extends StatefulWidget {
   final Person? initial;
@@ -64,9 +64,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
   late final TextEditingController _fatherIdController;
   late final TextEditingController _motherIdController;
 
-  // Auth token
-  late final TextEditingController _tokenController;
-
   @override
   void initState() {
     super.initState();
@@ -78,17 +75,24 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     _middleNameController = TextEditingController(text: p?.middleName ?? '');
     _lastNameController = TextEditingController(text: p?.lastName ?? '');
     _dateOfBirthController = TextEditingController(text: p?.dateOfBirth ?? '');
-    _placeOfBirthController = TextEditingController(text: p?.placeOfBirth ?? '');
-    if (p?.gender != null && ['male', 'female', 'other'].contains(p!.gender.toLowerCase())) {
+    _placeOfBirthController = TextEditingController(
+      text: p?.placeOfBirth ?? '',
+    );
+    if (p?.gender != null &&
+        ['male', 'female', 'other'].contains(p!.gender.toLowerCase())) {
       _gender = p.gender.toLowerCase();
     }
 
-    _nationalityController = TextEditingController(text: p?.nationality ?? 'Nigerian');
+    _nationalityController = TextEditingController(
+      text: p?.nationality ?? 'Nigerian',
+    );
     _stateController = TextEditingController(text: p?.state ?? '');
     _lgaController = TextEditingController(text: p?.lga ?? '');
     _villageController = TextEditingController(text: p?.village ?? '');
     _homeAddressController = TextEditingController(text: p?.homeAddress ?? '');
-    _currentAddressController = TextEditingController(text: p?.currentAddress ?? '');
+    _currentAddressController = TextEditingController(
+      text: p?.currentAddress ?? '',
+    );
 
     _phoneController = TextEditingController(text: p?.phone ?? '');
     _emailController = TextEditingController(text: p?.email ?? '');
@@ -102,12 +106,19 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     _passportController = TextEditingController(text: p?.passport ?? '');
 
     if (p?.maritalStatus != null &&
-        ['single', 'married', 'divorced', 'widowed', 'separated'].contains(p!.maritalStatus.toLowerCase())) {
+        [
+          'single',
+          'married',
+          'divorced',
+          'widowed',
+          'separated',
+        ].contains(p!.maritalStatus.toLowerCase())) {
       _maritalStatus = p.maritalStatus.toLowerCase();
     }
     _bloodGroup = p?.bloodGroup;
     _genotype = p?.genotype;
-    if (p?.status != null && ['alive', 'dead', 'unknown'].contains(p!.status.toLowerCase())) {
+    if (p?.status != null &&
+        ['alive', 'dead', 'unknown'].contains(p!.status.toLowerCase())) {
       _status = p.status.toLowerCase();
     }
 
@@ -117,16 +128,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     _motherIdController = TextEditingController(
       text: p?.motherId != null ? p!.motherId.toString() : '',
     );
-
-    _tokenController = TextEditingController();
-    _loadSavedToken();
-  }
-
-  Future<void> _loadSavedToken() async {
-    final token = await _repository.getLocalProfileToken();
-    if (token != null && mounted) {
-      _tokenController.text = token;
-    }
   }
 
   @override
@@ -153,12 +154,13 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     _passportController.dispose();
     _fatherIdController.dispose();
     _motherIdController.dispose();
-    _tokenController.dispose();
     super.dispose();
   }
 
   Future<void> _pickDateOfBirth() async {
-    DateTime initialDate = DateTime.now().subtract(const Duration(days: 365 * 25));
+    DateTime initialDate = DateTime.now().subtract(
+      const Duration(days: 365 * 25),
+    );
     if (_dateOfBirthController.text.isNotEmpty) {
       final parsed = DateTime.tryParse(_dateOfBirthController.text);
       if (parsed != null) initialDate = parsed;
@@ -219,7 +221,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     final passport = _passportController.text.trim();
     final fatherId = int.tryParse(_fatherIdController.text.trim());
     final motherId = int.tryParse(_motherIdController.text.trim());
-    final token = _tokenController.text.trim();
 
     final data = <String, dynamic>{
       if (title.isNotEmpty) 'title': title,
@@ -242,7 +243,8 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
       if (religion.isNotEmpty) 'religion': religion,
       if (tribe.isNotEmpty) 'tribe': tribe,
       'marital_status': _maritalStatus,
-      if (_bloodGroup != null && _bloodGroup!.isNotEmpty) 'blood_group': _bloodGroup,
+      if (_bloodGroup != null && _bloodGroup!.isNotEmpty)
+        'blood_group': _bloodGroup,
       if (_genotype != null && _genotype!.isNotEmpty) 'genotype': _genotype,
       if (biography.isNotEmpty) 'biography': biography,
       if (passport.isNotEmpty) 'passport': passport,
@@ -253,34 +255,45 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
 
     try {
       if (widget.initial == null) {
-        // First-time Profile Creation Flow
-        final result = await _repository.saveInitialProfile(
-          data,
-          token: token.isNotEmpty ? token : null,
-        );
+        if (widget.isFirstTimeFlow) {
+          final result = await _repository.saveInitialProfile(data);
 
-        if (!mounted) return;
+          if (!mounted) return;
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              result.message ??
-                  (result.wasExistingDuplicate
-                      ? 'Loaded your existing family profile.'
-                      : 'Profile created successfully.'),
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                result.message ??
+                    (result.wasExistingDuplicate
+                        ? 'Loaded your existing family profile.'
+                        : 'Profile created successfully.'),
+              ),
+              backgroundColor: const Color(0xFF2D6A4F),
+              duration: const Duration(seconds: 3),
             ),
-            backgroundColor: const Color(0xFF2D6A4F),
-            duration: const Duration(seconds: 3),
-          ),
-        );
+          );
 
-        Navigator.of(context).pop(result.person);
+          Navigator.of(context).pop(result.person);
+        } else {
+          final created = await _repository.createPerson(data);
+
+          if (!mounted) return;
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Family member added locally.'),
+              backgroundColor: Color(0xFF2D6A4F),
+              duration: Duration(seconds: 2),
+            ),
+          );
+
+          Navigator.of(context).pop(created);
+        }
       } else {
         // Edit Profile Flow
         final updated = await _repository.updateProfile(
           widget.initial!.id,
           data,
-          token: token.isNotEmpty ? token : null,
         );
 
         if (!mounted) return;
@@ -297,20 +310,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     } catch (e) {
       if (!mounted) return;
 
-      String errorMsg = 'An error occurred while saving profile.';
-      if (e is PersonApiException) {
-        if (e.validationErrors.isNotEmpty) {
-          final firstKey = e.validationErrors.keys.first;
-          final messages = e.validationErrors[firstKey];
-          errorMsg = messages != null && messages.isNotEmpty
-              ? messages.first
-              : e.message;
-        } else {
-          errorMsg = e.message;
-        }
-      } else {
-        errorMsg = e.toString();
-      }
+      final errorMsg = e is PersonConflictException ? e.message : e.toString();
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -336,7 +336,9 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
         title: Text(
           isEditing
               ? 'Edit Profile'
-              : (widget.isFirstTimeFlow ? 'Set Up Your Profile' : 'New Profile'),
+              : (widget.isFirstTimeFlow
+                    ? 'Set Up Your Profile'
+                    : 'New Profile'),
           style: const TextStyle(
             color: Color(0xFF1B4332),
             fontWeight: FontWeight.bold,
@@ -350,6 +352,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: 2),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -367,7 +370,11 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.info_outline_rounded, color: Color(0xFF2D6A4F), size: 22),
+                      Icon(
+                        Icons.info_outline_rounded,
+                        color: Color(0xFF2D6A4F),
+                        size: 22,
+                      ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -384,7 +391,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                 ),
 
               // ─── 1. PERSONAL INFORMATION ───────────────────────────────────
-              _buildSectionHeader('Personal Information', Icons.person_outline_rounded),
+              _buildSectionHeader(
+                'Personal Information',
+                Icons.person_outline_rounded,
+              ),
               Row(
                 children: [
                   Expanded(
@@ -402,8 +412,9 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       controller: _firstNameController,
                       label: 'First Name *',
                       hint: 'Adewale',
-                      validator: (val) =>
-                          val == null || val.trim().isEmpty ? 'First name is required' : null,
+                      validator: (val) => val == null || val.trim().isEmpty
+                          ? 'First name is required'
+                          : null,
                     ),
                   ),
                 ],
@@ -424,8 +435,9 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       controller: _lastNameController,
                       label: 'Last Name *',
                       hint: 'Adeyemi',
-                      validator: (val) =>
-                          val == null || val.trim().isEmpty ? 'Last name is required' : null,
+                      validator: (val) => val == null || val.trim().isEmpty
+                          ? 'Last name is required'
+                          : null,
                     ),
                   ),
                 ],
@@ -439,7 +451,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       value: _gender,
                       items: const [
                         DropdownMenuItem(value: 'male', child: Text('Male')),
-                        DropdownMenuItem(value: 'female', child: Text('Female')),
+                        DropdownMenuItem(
+                          value: 'female',
+                          child: Text('Female'),
+                        ),
                         DropdownMenuItem(value: 'other', child: Text('Other')),
                       ],
                       onChanged: (val) {
@@ -527,7 +542,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
               const SizedBox(height: 24),
 
               // ─── 3. CONTACT ────────────────────────────────────────────────
-              _buildSectionHeader('Contact Information', Icons.contact_phone_outlined),
+              _buildSectionHeader(
+                'Contact Information',
+                Icons.contact_phone_outlined,
+              ),
               _buildTextField(
                 controller: _phoneController,
                 label: 'Phone Number',
@@ -547,7 +565,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
               const SizedBox(height: 24),
 
               // ─── 4. PROFESSIONAL INFORMATION ───────────────────────────────
-              _buildSectionHeader('Professional Information', Icons.work_outline_rounded),
+              _buildSectionHeader(
+                'Professional Information',
+                Icons.work_outline_rounded,
+              ),
               _buildTextField(
                 controller: _occupationController,
                 label: 'Occupation',
@@ -593,11 +614,26 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       label: 'Marital Status *',
                       value: _maritalStatus,
                       items: const [
-                        DropdownMenuItem(value: 'single', child: Text('Single')),
-                        DropdownMenuItem(value: 'married', child: Text('Married')),
-                        DropdownMenuItem(value: 'divorced', child: Text('Divorced')),
-                        DropdownMenuItem(value: 'widowed', child: Text('Widowed')),
-                        DropdownMenuItem(value: 'separated', child: Text('Separated')),
+                        DropdownMenuItem(
+                          value: 'single',
+                          child: Text('Single'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'married',
+                          child: Text('Married'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'divorced',
+                          child: Text('Divorced'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'widowed',
+                          child: Text('Widowed'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'separated',
+                          child: Text('Separated'),
+                        ),
                       ],
                       onChanged: (val) {
                         if (val != null) setState(() => _maritalStatus = val);
@@ -611,8 +647,14 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       value: _status,
                       items: const [
                         DropdownMenuItem(value: 'alive', child: Text('Alive')),
-                        DropdownMenuItem(value: 'dead', child: Text('Deceased')),
-                        DropdownMenuItem(value: 'unknown', child: Text('Unknown')),
+                        DropdownMenuItem(
+                          value: 'dead',
+                          child: Text('Deceased'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'unknown',
+                          child: Text('Unknown'),
+                        ),
                       ],
                       onChanged: (val) {
                         if (val != null) setState(() => _status = val);
@@ -671,7 +713,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
               const SizedBox(height: 24),
 
               // ─── 6. FAMILY INFORMATION ─────────────────────────────────────
-              _buildSectionHeader('Family Links', Icons.family_restroom_outlined),
+              _buildSectionHeader(
+                'Family Links',
+                Icons.family_restroom_outlined,
+              ),
               Row(
                 children: [
                   Expanded(
@@ -708,23 +753,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                 prefixIcon: Icons.image_outlined,
               ),
 
-              const SizedBox(height: 24),
-
-              // ─── 8. API AUTHENTICATION ─────────────────────────────────────
-              _buildSectionHeader('API Authorization', Icons.key_outlined),
-              _buildTextField(
-                controller: _tokenController,
-                label: 'Sanctum Bearer Token',
-                hint: 'Bearer token for write authorization (if required)',
-                obscureText: true,
-                prefixIcon: Icons.lock_outline_rounded,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Write operations (POST/PUT) require a Bearer token if the backend requires authentication. Saved securely on device.',
-                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-              ),
-
               const SizedBox(height: 32),
 
               // ─── SUBMIT BUTTON ─────────────────────────────────────────────
@@ -753,8 +781,8 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                           isEditing
                               ? 'Save Changes'
                               : (widget.isFirstTimeFlow
-                                  ? 'Save & Continue'
-                                  : 'Create Person'),
+                                    ? 'Save & Continue'
+                                    : 'Create Person'),
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -820,10 +848,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
           maxLines: maxLines,
           obscureText: obscureText,
           validator: validator,
-          decoration: _inputDecoration(
-            hintText: hint,
-            prefixIcon: prefixIcon,
-          ),
+          decoration: _inputDecoration(hintText: hint, prefixIcon: prefixIcon),
         ),
       ],
     );
@@ -896,10 +921,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     );
   }
 
-  InputDecoration _inputDecoration({
-    String? hintText,
-    IconData? prefixIcon,
-  }) {
+  InputDecoration _inputDecoration({String? hintText, IconData? prefixIcon}) {
     return InputDecoration(
       hintText: hintText,
       hintStyle: TextStyle(fontSize: 14, color: Colors.grey[400]),

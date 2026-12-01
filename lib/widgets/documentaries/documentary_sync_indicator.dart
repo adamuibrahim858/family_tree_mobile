@@ -11,13 +11,13 @@ class DocumentarySyncIndicator extends StatelessWidget {
   });
 
   String _formatSyncTime(DateTime? time) {
-    if (time == null) return 'Not synced yet';
+    if (time == null) return 'Local Prototype Data';
     final now = DateTime.now();
     final diff = now.difference(time);
-    if (diff.inSeconds < 60) return 'Synced just now';
-    if (diff.inMinutes < 60) return 'Synced ${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return 'Synced ${diff.inHours}h ago';
-    return 'Synced ${diff.inDays}d ago';
+    if (diff.inSeconds < 60) return 'Updated just now (Local)';
+    if (diff.inMinutes < 60) return 'Updated ${diff.inMinutes}m ago (Local)';
+    if (diff.inHours < 24) return 'Updated ${diff.inHours}h ago (Local)';
+    return 'Updated ${diff.inDays}d ago (Local)';
   }
 
   @override

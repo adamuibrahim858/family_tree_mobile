@@ -2,13 +2,35 @@ import 'package:flutter/material.dart';
 
 class HomeBottomNavigation extends StatelessWidget {
   final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
+  final ValueChanged<int>? onDestinationSelected;
 
   const HomeBottomNavigation({
     super.key,
     required this.selectedIndex,
-    required this.onDestinationSelected,
+    this.onDestinationSelected,
   });
+
+  static void handleNavigation(
+    BuildContext context, {
+    required int index,
+    required int currentIndex,
+  }) {
+    if (index == currentIndex) return;
+
+    final navigator = Navigator.of(context);
+    if (index == 0) {
+      navigator.popUntil(
+        (route) => route.settings.name == '/home' || route.isFirst,
+      );
+      return;
+    }
+
+    final targetRoute = index == 1 ? '/tree' : '/profile';
+    navigator.pushNamedAndRemoveUntil(
+      targetRoute,
+      (route) => route.settings.name == '/home' || route.isFirst,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,18 +58,21 @@ class HomeBottomNavigation extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _buildNavItem(
+              context: context,
               index: 0,
               selectedIcon: Icons.home_rounded,
               unselectedIcon: Icons.home_outlined,
               label: 'Home',
             ),
             _buildNavItem(
+              context: context,
               index: 1,
               selectedIcon: Icons.schema_rounded,
               unselectedIcon: Icons.schema_outlined,
               label: 'Tree',
             ),
             _buildNavItem(
+              context: context,
               index: 2,
               selectedIcon: Icons.person_rounded,
               unselectedIcon: Icons.person_outline_rounded,
@@ -60,6 +85,7 @@ class HomeBottomNavigation extends StatelessWidget {
   }
 
   Widget _buildNavItem({
+    required BuildContext context,
     required int index,
     required IconData selectedIcon,
     required IconData unselectedIcon,
@@ -68,7 +94,17 @@ class HomeBottomNavigation extends StatelessWidget {
     final isSelected = selectedIndex == index;
 
     return InkWell(
-      onTap: () => onDestinationSelected(index),
+      onTap: () {
+        if (onDestinationSelected != null) {
+          onDestinationSelected!(index);
+        } else {
+          handleNavigation(
+            context,
+            index: index,
+            currentIndex: selectedIndex,
+          );
+        }
+      },
       borderRadius: BorderRadius.circular(24),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 
 class ProfileAvatar extends StatelessWidget {
   final String? imageUrl;
@@ -23,12 +24,12 @@ class ProfileAvatar extends StatelessWidget {
       backgroundColor: const Color(0xFFEDF7F2),
       child: hasImage
           ? ClipOval(
-              child: Image.network(
-                imageUrl!.trim(),
+              child: AppImage(
+                source: imageUrl!.trim(),
                 width: radius * 2,
                 height: radius * 2,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => _buildInitials(),
+                placeholder: _buildInitials(),
               ),
             )
           : _buildInitials(),

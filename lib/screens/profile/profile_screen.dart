@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 import 'package:family_tree_mobile/screens/profile/profile_form_screen.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 import 'package:family_tree_mobile/widgets/profile/profile_avatar.dart';
 import 'package:family_tree_mobile/widgets/profile/profile_section_card.dart';
 
@@ -64,7 +65,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Profile synchronized with server.'),
+            content: Text('Profile refreshed locally.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -180,6 +181,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
       body: _buildBody(),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: 2),
     );
   }
 

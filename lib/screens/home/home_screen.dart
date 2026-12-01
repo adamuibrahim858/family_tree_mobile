@@ -19,6 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   late final PersonRepository _repository;
   String _userName = 'Family Member';
   bool _hasProfile = true;
+  int _memberCount = 12;
 
   static const _features = [
     _FeatureItem(
@@ -69,8 +70,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _loadProfile() async {
     try {
       final profile = await _repository.getLocalProfile();
+      final members = await _repository.getCachedPersons();
       if (mounted) {
         setState(() {
+          if (members.isNotEmpty) {
+            _memberCount = members.length;
+          }
           if (profile != null) {
             _userName = profile.firstName.isNotEmpty ? profile.firstName : 'Family Member';
             _hasProfile = true;
@@ -105,54 +110,50 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
-            child: Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        HomeHeader(
-                          userName: _userName,
-                          subtitle: 'Explore your family history',
-                          onNotificationTap: () {
-                            Navigator.pushNamed(context, '/notifications');
-                          },
-                        ),
-                        if (!_hasProfile) ...[
-                          const SizedBox(height: 16),
-                          _buildProfileSetupBanner(),
-                        ],
-                        const SizedBox(height: 20),
-                        FamilySummaryCard(
-                          familyName: 'Salman Family',
-                          memberDetails: '42 Members • 5 Generations',
-                          onTap: () {
-                            Navigator.pushNamed(context, '/tree');
-                          },
-                        ),
-                        const SizedBox(height: 18),
-                        _buildFeaturesGrid(context),
-                      ],
-                    ),
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  HomeHeader(
+                    userName: _userName,
+                    subtitle: 'Explore your family history',
+                    onNotificationTap: () {
+                      Navigator.pushNamed(context, '/notifications');
+                    },
                   ),
-                ),
-                HomeBottomNavigation(
-                  selectedIndex: 0,
-                  onDestinationSelected: (index) {
-                    if (index == 1) {
-                      Navigator.pushNamed(context, '/tree');
-                    } else if (index == 2) {
-                      _navigateToProfile();
-                    }
-                  },
-                ),
-              ],
+                  if (!_hasProfile) ...[
+                    const SizedBox(height: 16),
+                    _buildProfileSetupBanner(),
+                  ],
+                  const SizedBox(height: 20),
+                  FamilySummaryCard(
+                    familyName: 'Salman Family',
+                    memberDetails: '$_memberCount Members • 4 Generations',
+                    onTap: () async {
+                      await Navigator.pushNamed(context, '/tree');
+                      if (mounted) _loadProfile();
+                    },
+                  ),
+                  const SizedBox(height: 18),
+                  _buildFeaturesGrid(context),
+                ],
+              ),
             ),
           ),
         ),
+      ),
+      bottomNavigationBar: HomeBottomNavigation(
+        selectedIndex: 0,
+        onDestinationSelected: (index) async {
+          if (index == 1) {
+            await Navigator.pushNamed(context, '/tree');
+            if (mounted) _loadProfile();
+          } else if (index == 2) {
+            await _navigateToProfile();
+          }
+        },
       ),
     );
   }

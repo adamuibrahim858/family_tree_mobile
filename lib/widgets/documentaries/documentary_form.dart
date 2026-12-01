@@ -4,7 +4,7 @@ import 'package:family_tree_mobile/features/documentaries/models/documentary.dar
 class DocumentaryForm extends StatefulWidget {
   final Documentary? initial;
   final bool isSubmitting;
-  final void Function(Map<String, dynamic> data, String? token) onSubmit;
+  final void Function(Map<String, dynamic> data) onSubmit;
 
   const DocumentaryForm({
     super.key,
@@ -25,7 +25,6 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
   late final TextEditingController _photosController;
   late final TextEditingController _videoUrlController;
   late final TextEditingController _personIdController;
-  late final TextEditingController _tokenController;
 
   String _status = 'published';
 
@@ -40,7 +39,6 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     _personIdController = TextEditingController(
       text: doc?.personId != null ? doc!.personId.toString() : '',
     );
-    _tokenController = TextEditingController();
     if (doc?.status != null && doc!.status!.isNotEmpty) {
       _status = doc.status!.toLowerCase();
       if (!['published', 'draft', 'archived'].contains(_status)) {
@@ -56,7 +54,6 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     _photosController.dispose();
     _videoUrlController.dispose();
     _personIdController.dispose();
-    _tokenController.dispose();
     super.dispose();
   }
 
@@ -72,7 +69,6 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     final personId = int.tryParse(_personIdController.text.trim());
     final videoUrl = _videoUrlController.text.trim();
     final content = _contentController.text.trim();
-    final token = _tokenController.text.trim();
 
     final data = <String, dynamic>{
       'title': _titleController.text.trim(),
@@ -83,7 +79,7 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
       'person_id': ?personId,
     };
 
-    widget.onSubmit(data, token.isNotEmpty ? token : null);
+    widget.onSubmit(data);
   }
 
   @override
@@ -186,31 +182,14 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
           const SizedBox(height: 20),
 
           // Video URL Field
-          _buildSectionTitle('Video URL (optional)'),
+          _buildSectionTitle('Video Reference (optional)'),
           TextFormField(
             controller: _videoUrlController,
             keyboardType: TextInputType.url,
             decoration: _inputDecoration(
-              hintText: 'https://youtube.com/... or direct video link',
+              hintText: 'prototype://sample-video or local reference',
               prefixIcon: Icons.video_collection_outlined,
             ),
-          ),
-          const SizedBox(height: 20),
-
-          // Token field
-          _buildSectionTitle('API Token (Bearer)'),
-          TextFormField(
-            controller: _tokenController,
-            obscureText: true,
-            decoration: _inputDecoration(
-              hintText: 'Sanctum token (required if API requires auth)',
-              prefixIcon: Icons.key_outlined,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Write operations may require an API bearer token if authenticated.',
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
           ),
           const SizedBox(height: 32),
 

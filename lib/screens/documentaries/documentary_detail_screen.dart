@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 import 'package:family_tree_mobile/features/documentaries/repositories/documentary_repository.dart';
-import 'package:family_tree_mobile/features/documentaries/services/documentary_api_service.dart';
-import 'dart:io' show Platform, Process;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:family_tree_mobile/screens/documentaries/documentary_form_screen.dart';
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_video_player.dart';
 import 'package:family_tree_mobile/widgets/galleries/gallery_photo_viewer.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:youtube_player_iframe/youtube_player_iframe.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class DocumentaryDetailScreen extends StatefulWidget {
   final Documentary documentary;
@@ -29,23 +25,12 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
   late Documentary _documentary;
   late final DocumentaryRepository _repository;
   bool _isDeleting = false;
-  String? _youtubeVideoId;
 
   @override
   void initState() {
     super.initState();
     _documentary = widget.documentary;
-    _repository = widget.repository ?? DocumentaryRepository(database: AppDatabase());
-    _initYoutubeVideoId();
-  }
-
-  void _initYoutubeVideoId() {
-    final url = _documentary.videoUrl;
-    if (url != null && url.isNotEmpty) {
-      _youtubeVideoId = YoutubePlayerController.convertUrlToId(url);
-    } else {
-      _youtubeVideoId = null;
-    }
+    _repository = widget.repository ?? DocumentaryRepository();
   }
 
   Future<void> _editDocumentary() async {
@@ -61,37 +46,18 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
     if (result != null && mounted) {
       setState(() {
         _documentary = result;
-        _initYoutubeVideoId();
       });
     }
   }
 
   Future<void> _confirmDelete() async {
-    final tokenController = TextEditingController();
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Delete Documentary'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Are you sure you want to delete this documentary? This action cannot be undone.',
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: tokenController,
-              obscureText: true,
-              decoration: InputDecoration(
-                labelText: 'API Token (optional)',
-                hintText: 'Bearer token if auth required',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              ),
-            ),
-          ],
+        content: const Text(
+          'Are you sure you want to delete this documentary from your local prototype?',
         ),
         actions: [
           TextButton(
@@ -113,11 +79,7 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
     if (shouldDelete == true && mounted) {
       setState(() => _isDeleting = true);
       try {
-        final token = tokenController.text.trim();
-        await _repository.deleteDocumentary(
-          _documentary.id,
-          token: token.isNotEmpty ? token : null,
-        );
+        await _repository.deleteDocumentary(_documentary.id);
 
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -126,18 +88,12 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
             backgroundColor: Color(0xFF2D6A4F),
           ),
         );
-        Navigator.of(context).pop(true); // Pop with deleted = true
+        Navigator.of(context).pop(true);
       } catch (e) {
         if (!mounted) return;
-        String errorMsg = 'Failed to delete documentary';
-        if (e is DocumentaryApiException) {
-          errorMsg = e.message;
-        } else {
-          errorMsg = e.toString();
-        }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(errorMsg),
+            content: Text('Failed to delete documentary: $e'),
             backgroundColor: Colors.red[700],
           ),
         );
@@ -146,69 +102,6 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
           setState(() => _isDeleting = false);
         }
       }
-    }
-  }
-
-  Future<void> _launchVideoUrl(String? urlString) async {
-    if (urlString == null || urlString.trim().isEmpty) return;
-
-    String target = urlString.trim();
-    if (!target.startsWith('http://') && !target.startsWith('https://')) {
-      target = 'https://$target';
-    }
-
-    final uri = Uri.tryParse(target);
-    if (uri == null) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Invalid video URL'),
-            backgroundColor: Colors.redAccent,
-          ),
-        );
-      }
-      return;
-    }
-
-    bool launched = false;
-    try {
-      launched = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
-      if (!launched) {
-        launched = await launchUrl(uri);
-      }
-    } catch (_) {
-      // Platform channel error (e.g. running process before full recompile with native plugins)
-      launched = false;
-    }
-
-    // Fallback: If plugin platform channel is unavailable, use standard OS command
-    if (!launched) {
-      try {
-        if (!kIsWeb && Platform.isLinux) {
-          final result = await Process.run('xdg-open', [target]);
-          launched = result.exitCode == 0;
-        } else if (!kIsWeb && Platform.isMacOS) {
-          final result = await Process.run('open', [target]);
-          launched = result.exitCode == 0;
-        } else if (!kIsWeb && Platform.isWindows) {
-          final result = await Process.run('cmd', ['/c', 'start', '', target]);
-          launched = result.exitCode == 0;
-        }
-      } catch (_) {
-        launched = false;
-      }
-    }
-
-    if (!launched && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not open video URL: $target'),
-          backgroundColor: Colors.redAccent,
-        ),
-      );
     }
   }
 
@@ -232,12 +125,6 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         actions: [
-          if (_documentary.hasVideo)
-            IconButton(
-              icon: const Icon(Icons.open_in_browser_rounded, color: Color(0xFF2D6A4F)),
-              tooltip: 'Open Video in Browser',
-              onPressed: () => _launchVideoUrl(_documentary.videoUrl),
-            ),
           IconButton(
             icon: const Icon(Icons.edit_outlined, color: Color(0xFF2D6A4F)),
             tooltip: 'Edit Documentary',
@@ -248,7 +135,10 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.red),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.red,
+                    ),
                   )
                 : Icon(Icons.delete_outline_rounded, color: Colors.red[700]),
             tooltip: 'Delete Documentary',
@@ -256,11 +146,11 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Hero / Cover Photo
             if (_documentary.effectiveCoverPhoto != null)
               GestureDetector(
                 onTap: () {
@@ -278,28 +168,29 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                   child: Stack(
                     children: [
                       Positioned.fill(
-                        child: Image.network(
-                          _documentary.effectiveCoverPhoto!,
+                        child: AppImage(
+                          source: _documentary.effectiveCoverPhoto!,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              color: const Color(0xFFE8F5E9),
-                              child: const Center(
-                                child: Icon(
-                                  Icons.image_not_supported_outlined,
-                                  size: 48,
-                                  color: Color(0xFF2D6A4F),
-                                ),
+                          placeholder: Container(
+                            color: const Color(0xFFE8F5E9),
+                            child: const Center(
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                size: 48,
+                                color: Color(0xFF2D6A4F),
                               ),
-                            );
-                          },
+                            ),
+                          ),
                         ),
                       ),
                       Positioned(
                         bottom: 12,
                         right: 12,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.black.withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(14),
@@ -307,11 +198,19 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.fullscreen_rounded, size: 16, color: Colors.white),
+                              const Icon(
+                                Icons.fullscreen_rounded,
+                                size: 16,
+                                color: Colors.white,
+                              ),
                               const SizedBox(width: 4),
                               Text(
                                 '${_documentary.photos.length} ${_documentary.photos.length == 1 ? 'photo' : 'photos'}',
-                                style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ],
                           ),
@@ -321,17 +220,18 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                   ),
                 ),
               ),
-
             Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Badges
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF2D6A4F).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(16),
@@ -348,7 +248,10 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                       if (_documentary.personId != null) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.blueGrey.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(16),
@@ -372,8 +275,6 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-
-                  // Title
                   Text(
                     _documentary.title,
                     style: theme.textTheme.headlineSmall?.copyWith(
@@ -382,13 +283,9 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-
-                  // Video Player Section
-                  if (_documentary.hasVideo)
-                    _buildVideoSection(),
-
-                  // Content
-                  if (_documentary.content != null && _documentary.content!.isNotEmpty) ...[
+                  if (_documentary.hasVideo) _buildVideoSection(),
+                  if (_documentary.content != null &&
+                      _documentary.content!.isNotEmpty) ...[
                     const Text(
                       'Story & Background',
                       style: TextStyle(
@@ -408,8 +305,6 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                     ),
                     const SizedBox(height: 24),
                   ],
-
-                  // Photo Gallery Carousel / Thumbnails
                   if (_documentary.photos.length > 1) ...[
                     const Text(
                       'Attached Photos',
@@ -441,12 +336,15 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                               borderRadius: BorderRadius.circular(10),
                               child: AspectRatio(
                                 aspectRatio: 1,
-                                child: Image.network(
-                                  photo,
+                                child: AppImage(
+                                  source: photo,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) => Container(
+                                  placeholder: Container(
                                     color: Colors.grey[200],
-                                    child: const Icon(Icons.broken_image_outlined, size: 24),
+                                    child: const Icon(
+                                      Icons.broken_image_outlined,
+                                      size: 24,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -472,7 +370,11 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
       children: [
         Row(
           children: [
-            const Icon(Icons.smart_display_rounded, color: Color(0xFF2D6A4F), size: 20),
+            const Icon(
+              Icons.smart_display_rounded,
+              color: Color(0xFF2D6A4F),
+              size: 20,
+            ),
             const SizedBox(width: 8),
             const Text(
               'Watch Video Documentary',
@@ -492,10 +394,14 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.play_circle_outline, color: Color(0xFF2D6A4F), size: 14),
+                  Icon(
+                    Icons.play_circle_outline,
+                    color: Color(0xFF2D6A4F),
+                    size: 14,
+                  ),
                   SizedBox(width: 4),
                   Text(
-                    'In-App Player',
+                    'Prototype Player',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -522,7 +428,11 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                 ),
               ],
             ),
-            child: _buildVideoContent(),
+            child: DocumentaryVideoPlayer(
+              videoUrl: _documentary.videoUrl!,
+              thumbnailUrl: _documentary.effectiveCoverPhoto,
+              title: _documentary.title,
+            ),
           ),
         ),
         const SizedBox(height: 20),
@@ -530,28 +440,10 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
     );
   }
 
-  Widget _buildVideoContent() {
-    final videoUrl = _documentary.videoUrl;
-    if (videoUrl == null || videoUrl.trim().isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    final thumbnailUrl = _youtubeVideoId != null
-        ? 'https://img.youtube.com/vi/$_youtubeVideoId/hqdefault.jpg'
-        : _documentary.effectiveCoverPhoto;
-
-    return DocumentaryVideoPlayer(
-      videoUrl: videoUrl,
-      thumbnailUrl: thumbnailUrl,
-      title: _documentary.title,
-    );
-  }
-
-
   static String _formatDate(DateTime date) {
     const months = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
     ];
     final day = date.day.toString().padLeft(2, '0');
     final month = months[date.month - 1];

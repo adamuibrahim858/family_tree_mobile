@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 import 'package:family_tree_mobile/features/documentaries/repositories/documentary_repository.dart';
 import 'package:family_tree_mobile/screens/documentaries/documentary_detail_screen.dart';
@@ -7,6 +6,7 @@ import 'package:family_tree_mobile/screens/documentaries/documentary_form_screen
 import 'package:family_tree_mobile/widgets/documentaries/documentary_card.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_empty_state.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_sync_indicator.dart';
+import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class DocumentariesScreen extends StatefulWidget {
   final DocumentaryRepository? repository;
@@ -31,7 +31,7 @@ class _DocumentariesScreenState extends State<DocumentariesScreen> {
   @override
   void initState() {
     super.initState();
-    _repository = widget.repository ?? DocumentaryRepository(database: AppDatabase());
+    _repository = widget.repository ?? DocumentaryRepository();
     _loadDocumentariesFromDatabase();
   }
 
@@ -89,7 +89,7 @@ class _DocumentariesScreenState extends State<DocumentariesScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Documentaries synchronized successfully.'),
+            content: Text('Documentaries refreshed locally.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -197,6 +197,7 @@ class _DocumentariesScreenState extends State<DocumentariesScreen> {
         tooltip: 'Add Documentary',
         child: const Icon(Icons.add),
       ),
+      bottomNavigationBar: const HomeBottomNavigation(selectedIndex: -1),
       body: SafeArea(
         child: _isLoadingLocal
             ? const Center(

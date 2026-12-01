@@ -1,11 +1,9 @@
-import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:media_kit/media_kit.dart';
-import 'package:media_kit_video/media_kit_video.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:youtube_explode_dart/youtube_explode_dart.dart' hide Video;
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 
+/// Offline prototype documentary player widget.
+/// Simulates playback locally with zero external API or network stream calls.
 class DocumentaryVideoPlayer extends StatefulWidget {
   final String videoUrl;
   final String? thumbnailUrl;
@@ -23,89 +21,47 @@ class DocumentaryVideoPlayer extends StatefulWidget {
 }
 
 class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
-  Player? _player;
-  VideoController? _controller;
   bool _isPlaying = false;
-  bool _isLoading = false;
-  String? _errorMessage;
-
-  bool get _isTestEnv {
-    if (kIsWeb) return false;
-    return Platform.environment.containsKey('FLUTTER_TEST');
-  }
+  bool _isPaused = false;
+  int _elapsedSeconds = 0;
+  static const int _totalDurationSeconds = 185;
+  Timer? _ticker;
 
   @override
   void dispose() {
-    _player?.dispose();
+    _ticker?.cancel();
     super.dispose();
   }
 
-  Future<void> _startPlayback() async {
-    if (_isTestEnv) {
-      // In flutter test runner, simulate playback state without loading native C++ shared library
-      setState(() {
-        _isPlaying = true;
-        _isLoading = false;
-        _errorMessage = null;
-      });
-      return;
-    }
-
+  void _startPlayback() {
     setState(() {
-      _isLoading = true;
-      _errorMessage = null;
+      _isPlaying = true;
+      _isPaused = false;
     });
-
-    try {
-      String playableUrl = widget.videoUrl.trim();
-
-      // If YouTube link, extract direct stream URL via youtube_explode_dart
-      final isYouTube = playableUrl.contains('youtube.com') ||
-          playableUrl.contains('youtu.be');
-
-      if (isYouTube) {
-        final yt = YoutubeExplode();
-        try {
-          final videoId = VideoId(playableUrl);
-          final manifest = await yt.videos.streamsClient.getManifest(videoId);
-          final streamInfo = manifest.muxed.withHighestBitrate();
-          playableUrl = streamInfo.url.toString();
-        } finally {
-          yt.close();
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted || _isPaused) return;
+      setState(() {
+        if (_elapsedSeconds < _totalDurationSeconds) {
+          _elapsedSeconds++;
+        } else {
+          _elapsedSeconds = 0;
+          _isPaused = true;
         }
-      }
-
-      if (!mounted) return;
-
-      final player = Player();
-      final controller = VideoController(player);
-
-      _player = player;
-      _controller = controller;
-
-      await player.open(Media(playableUrl));
-
-      if (mounted) {
-        setState(() {
-          _isPlaying = true;
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _errorMessage = 'Could not play video in-app: $e';
-        });
-      }
-    }
+      });
+    });
   }
 
-  Future<void> _launchExternalBrowser() async {
-    final uri = Uri.tryParse(widget.videoUrl);
-    if (uri != null) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+  void _togglePause() {
+    setState(() {
+      _isPaused = !_isPaused;
+    });
+  }
+
+  String _formatDuration(int seconds) {
+    final m = (seconds ~/ 60).toString().padLeft(2, '0');
+    final s = (seconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
   }
 
   @override
@@ -123,21 +79,101 @@ class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
   }
 
   Widget _buildContent() {
-    if (_isPlaying && _controller != null) {
-      return Video(
-        controller: _controller!,
-        controls: MaterialVideoControls,
-      );
-    }
-
-    if (_isTestEnv && _isPlaying) {
+    if (_isPlaying) {
       return Container(
         key: const Key('in_app_video_active'),
-        color: Colors.black,
-        alignment: Alignment.center,
-        child: const Text(
-          'Playing Video In-App',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF0D2818), Color(0xFF1B4332), Color(0xFF081C15)],
+          ),
+        ),
+        child: Stack(
+          children: [
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text(
+                      'PROTOTYPE PLAYBACK',
+                      style: TextStyle(
+                        color: Color(0xFF95D5B2),
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Text(
+                      widget.title ?? 'Family Documentary',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  IconButton(
+                    onPressed: _togglePause,
+                    iconSize: 48,
+                    color: Colors.white,
+                    icon: Icon(
+                      _isPaused
+                          ? Icons.play_circle_filled_rounded
+                          : Icons.pause_circle_filled_rounded,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(
+              left: 14,
+              right: 14,
+              bottom: 10,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  LinearProgressIndicator(
+                    value: _elapsedSeconds / _totalDurationSeconds,
+                    backgroundColor: Colors.white24,
+                    color: const Color(0xFF74C69D),
+                    minHeight: 3,
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _formatDuration(_elapsedSeconds),
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
+                      ),
+                      Text(
+                        _formatDuration(_totalDurationSeconds),
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -145,12 +181,11 @@ class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Thumbnail or placeholder background
         if (widget.thumbnailUrl != null && widget.thumbnailUrl!.isNotEmpty)
-          Image.network(
-            widget.thumbnailUrl!,
+          AppImage(
+            source: widget.thumbnailUrl!,
             fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(color: const Color(0xFF1E2620)),
+            placeholder: Container(color: const Color(0xFF1E2620)),
           )
         else
           Container(
@@ -169,8 +204,6 @@ class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
               ),
             ),
           ),
-
-        // Dark gradient overlay
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -183,120 +216,36 @@ class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
             ),
           ),
         ),
-
-        // Centered action: Loading spinner, Error with Retry, or Play button
         Center(
-          child: _isLoading
-              ? const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: 44,
-                      height: 44,
-                      child: CircularProgressIndicator(
-                        color: Color(0xFF52B788),
-                        strokeWidth: 3.5,
-                      ),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      'Loading video stream...',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              key: const Key('in_app_play_button'),
+              onTap: _startPlayback,
+              borderRadius: BorderRadius.circular(40),
+              child: Container(
+                width: 68,
+                height: 68,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2D6A4F),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF2D6A4F).withValues(alpha: 0.5),
+                      blurRadius: 18,
+                      spreadRadius: 3,
                     ),
                   ],
-                )
-              : _errorMessage != null
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.error_outline_rounded,
-                            color: Colors.redAccent,
-                            size: 38,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            _errorMessage!,
-                            maxLines: 2,
-                            textAlign: TextAlign.center,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 12,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              ElevatedButton.icon(
-                                onPressed: _startPlayback,
-                                icon: const Icon(Icons.refresh, size: 16),
-                                label: const Text('Retry'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF2D6A4F),
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 8,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              TextButton.icon(
-                                onPressed: _launchExternalBrowser,
-                                icon: const Icon(
-                                  Icons.open_in_browser,
-                                  size: 16,
-                                  color: Colors.white70,
-                                ),
-                                label: const Text(
-                                  'Browser',
-                                  style: TextStyle(color: Colors.white70),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    )
-                  : Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        key: const Key('in_app_play_button'),
-                        onTap: _startPlayback,
-                        borderRadius: BorderRadius.circular(40),
-                        child: Container(
-                          width: 68,
-                          height: 68,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF2D6A4F),
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF2D6A4F).withValues(alpha: 0.5),
-                                blurRadius: 18,
-                                spreadRadius: 3,
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.play_arrow_rounded,
-                            color: Colors.white,
-                            size: 44,
-                          ),
-                        ),
-                      ),
-                    ),
+                ),
+                child: const Icon(
+                  Icons.play_arrow_rounded,
+                  color: Colors.white,
+                  size: 44,
+                ),
+              ),
+            ),
+          ),
         ),
-
-        // Bottom label indicator
         Positioned(
           left: 14,
           right: 14,
@@ -311,7 +260,7 @@ class _DocumentaryVideoPlayerState extends State<DocumentaryVideoPlayer> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  widget.title ?? 'Watch Video Directly in App',
+                  widget.title ?? 'Watch Prototype Documentary',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

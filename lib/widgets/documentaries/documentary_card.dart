@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
+import 'package:family_tree_mobile/widgets/common/app_image.dart';
 
 class DocumentaryCard extends StatelessWidget {
   final Documentary documentary;
@@ -49,10 +50,10 @@ class DocumentaryCard extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       if (coverPhoto != null && coverPhoto.isNotEmpty)
-                        Image.network(
-                          coverPhoto,
+                        AppImage(
+                          source: coverPhoto,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => _buildPlaceholder(),
+                          placeholder: _buildPlaceholder(),
                         )
                       else
                         _buildPlaceholder(),
