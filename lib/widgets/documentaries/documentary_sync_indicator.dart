@@ -25,9 +25,7 @@ class DocumentarySyncIndicator extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: isSyncing
-            ? const Color(0xFFE8F5E9)
-            : const Color(0xFFF4F7F5),
+        color: isSyncing ? const Color(0xFFE8F5E9) : const Color(0xFFF4F7F5),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isSyncing
@@ -46,7 +44,9 @@ class DocumentarySyncIndicator extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              isSyncing ? 'Syncing documentaries...' : _formatSyncTime(lastSyncedAt),
+              isSyncing
+                  ? 'Syncing documentaries...'
+                  : _formatSyncTime(lastSyncedAt),
               style: const TextStyle(
                 fontSize: 12,
                 color: Color(0xFF2D6A4F),

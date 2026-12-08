@@ -34,7 +34,9 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     final doc = widget.initial;
     _titleController = TextEditingController(text: doc?.title ?? '');
     _contentController = TextEditingController(text: doc?.content ?? '');
-    _photosController = TextEditingController(text: doc?.photos.join(', ') ?? '');
+    _photosController = TextEditingController(
+      text: doc?.photos.join(', ') ?? '',
+    );
     _videoUrlController = TextEditingController(text: doc?.videoUrl ?? '');
     _personIdController = TextEditingController(
       text: doc?.personId != null ? doc!.personId.toString() : '',
@@ -123,9 +125,15 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
                         prefixIcon: Icons.flag_outlined,
                       ),
                       items: const [
-                        DropdownMenuItem(value: 'published', child: Text('Published')),
+                        DropdownMenuItem(
+                          value: 'published',
+                          child: Text('Published'),
+                        ),
                         DropdownMenuItem(value: 'draft', child: Text('Draft')),
-                        DropdownMenuItem(value: 'archived', child: Text('Archived')),
+                        DropdownMenuItem(
+                          value: 'archived',
+                          child: Text('Archived'),
+                        ),
                       ],
                       onChanged: (val) {
                         if (val != null) setState(() => _status = val);
@@ -175,7 +183,8 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
             controller: _photosController,
             maxLines: 2,
             decoration: _inputDecoration(
-              hintText: 'https://example.com/img1.jpg, https://example.com/img2.jpg',
+              hintText:
+                  'https://example.com/img1.jpg, https://example.com/img2.jpg',
               prefixIcon: Icons.photo_camera_back_outlined,
             ),
           ),
@@ -216,7 +225,9 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
                       ),
                     )
                   : Text(
-                      widget.initial == null ? 'Create Documentary' : 'Update Documentary',
+                      widget.initial == null
+                          ? 'Create Documentary'
+                          : 'Update Documentary',
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
