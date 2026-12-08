@@ -6,11 +6,7 @@ class DocumentaryCard extends StatelessWidget {
   final Documentary documentary;
   final VoidCallback? onTap;
 
-  const DocumentaryCard({
-    super.key,
-    required this.documentary,
-    this.onTap,
-  });
+  const DocumentaryCard({super.key, required this.documentary, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +29,7 @@ class DocumentaryCard extends StatelessWidget {
                 offset: const Offset(0, 4),
               ),
             ],
-            border: Border.all(
-              color: const Color(0xFFEBF0EC),
-              width: 1,
-            ),
+            border: Border.all(color: const Color(0xFFEBF0EC), width: 1),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
@@ -92,7 +85,9 @@ class DocumentaryCard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(10),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.25),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.25,
+                                      ),
                                       blurRadius: 4,
                                     ),
                                   ],
@@ -172,7 +167,9 @@ class DocumentaryCard extends StatelessWidget {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: statusDetails.color.withValues(alpha: 0.12),
+                                color: statusDetails.color.withValues(
+                                  alpha: 0.12,
+                                ),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -244,10 +241,7 @@ class DocumentaryCard extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFE8F0EA),
-            Color(0xFFD3E2D6),
-          ],
+          colors: [Color(0xFFE8F0EA), Color(0xFFD3E2D6)],
         ),
       ),
       child: const Center(
@@ -262,8 +256,18 @@ class DocumentaryCard extends StatelessWidget {
 
   static String _formatDate(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     final day = date.day.toString().padLeft(2, '0');
     final month = months[date.month - 1];
@@ -302,8 +306,5 @@ class _DocumentaryStatusDetails {
   final String label;
   final Color color;
 
-  _DocumentaryStatusDetails({
-    required this.label,
-    required this.color,
-  });
+  _DocumentaryStatusDetails({required this.label, required this.color});
 }
