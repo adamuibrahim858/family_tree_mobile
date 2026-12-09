@@ -38,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration {
@@ -59,6 +59,11 @@ class AppDatabase extends _$AppDatabase {
           // Version 4: add the persons and local_profiles tables
           await m.createTable(persons);
           await m.createTable(localProfiles);
+        }
+        if (from < 5) {
+          // Version 5: align documentaries with Laravel DocumentaryResource
+          await m.addColumn(documentaries, documentaries.document);
+          await m.addColumn(documentaries, documentaries.publishedDate);
         }
       },
     );
@@ -272,6 +277,8 @@ class AppDatabase extends _$AppDatabase {
       content: Value(doc.content),
       photos: Value(doc.photos),
       videoUrl: Value(doc.videoUrl),
+      document: Value(doc.document),
+      publishedDate: Value(doc.publishedDate),
       status: Value(doc.status),
       createdAt: Value(doc.createdAt),
       updatedAt: Value(doc.updatedAt),
@@ -419,6 +426,8 @@ Documentary documentaryDataToDocumentary(DocumentaryData data) {
     content: data.content,
     photos: data.photos,
     videoUrl: data.videoUrl,
+    document: data.document,
+    publishedDate: data.publishedDate,
     status: data.status,
     createdAt: data.createdAt,
     updatedAt: data.updatedAt,

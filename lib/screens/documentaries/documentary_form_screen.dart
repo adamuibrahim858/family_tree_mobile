@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 import 'package:family_tree_mobile/features/documentaries/repositories/documentary_repository.dart';
+import 'package:family_tree_mobile/features/documentaries/services/documentary_api_service.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_form.dart';
 import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
@@ -8,7 +9,11 @@ class DocumentaryFormScreen extends StatefulWidget {
   final Documentary? initial;
   final DocumentaryRepository? repository;
 
-  const DocumentaryFormScreen({super.key, this.initial, this.repository});
+  const DocumentaryFormScreen({
+    super.key,
+    this.initial,
+    this.repository,
+  });
 
   @override
   State<DocumentaryFormScreen> createState() => _DocumentaryFormScreenState();
@@ -49,9 +54,20 @@ class _DocumentaryFormScreenState extends State<DocumentaryFormScreen> {
       Navigator.of(context).pop(saved);
     } catch (e) {
       if (!mounted) return;
+      String errorMsg = 'Failed to save documentary';
+      if (e is DocumentaryApiException) {
+        if (e.validationErrors.isNotEmpty) {
+          final firstList = e.validationErrors.values.first;
+          errorMsg = firstList.isNotEmpty ? firstList.first : e.message;
+        } else {
+          errorMsg = e.message;
+        }
+      } else {
+        errorMsg = e.toString();
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to save documentary: $e'),
+          content: Text(errorMsg),
           backgroundColor: Colors.red[700],
         ),
       );

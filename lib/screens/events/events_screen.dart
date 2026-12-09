@@ -66,6 +66,32 @@ class _EventsScreenState extends State<EventsScreen> {
     }
   }
 
+  Future<void> _handleRsvp(int eventId, String status) async {
+    try {
+      await _repository.rsvpEvent(eventId, status);
+      final updated = await _repository.getEvents();
+      if (mounted) {
+        setState(() => _events = updated);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('RSVP updated to $status.'),
+            backgroundColor: const Color(0xFF2D6A4F),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString()),
+            backgroundColor: Colors.red[700],
+          ),
+        );
+      }
+    }
+  }
+
   /// Manual synchronization triggered ONLY when the user taps the refresh button.
   Future<void> _handleManualSync() async {
     if (_isSyncing) return;
@@ -88,7 +114,7 @@ class _EventsScreenState extends State<EventsScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Events refreshed locally.'),
+            content: Text('Events synchronized successfully.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -193,7 +219,12 @@ class _EventsScreenState extends State<EventsScreen> {
                         ),
                       )
                     else
-                      ..._events.map((event) => EventCard(event: event)),
+                      ..._events.map(
+                        (event) => EventCard(
+                          event: event,
+                          onRsvp: (status) => _handleRsvp(event.id, status),
+                        ),
+                      ),
                   ],
                 ),
               ),

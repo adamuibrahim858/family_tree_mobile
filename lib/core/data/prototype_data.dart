@@ -456,7 +456,7 @@ class PrototypeData {
         Event(
           id: 2,
           title: "Zayd's 3rd Birthday Celebration",
-          type: 'birthday',
+          type: 'birth',
           description:
               'Afternoon garden celebration with family brunch and games for the youngest cousins.',
           startsAt: DateTime(2027, 2, 18, 14, 0),
@@ -482,7 +482,7 @@ class PrototypeData {
         Event(
           id: 3,
           title: 'Alhaji Salman Memorial Lecture & Prayer',
-          type: 'memorial',
+          type: 'death',
           description:
               'Annual remembrance prayer and community education endowment announcement.',
           startsAt: DateTime(2027, 9, 3, 9, 30),
@@ -507,8 +507,8 @@ class PrototypeData {
         ),
         Event(
           id: 4,
-          title: '2025 Lagos Family Thanksgiving Dinner',
-          type: 'celebration',
+          title: '2025 Lagos Family Thanksgiving Anniversary',
+          type: 'anniversary',
           description:
               'Year-end dinner celebrating graduations, promotions, and welcoming baby Hana.',
           startsAt: DateTime(2025, 12, 20, 18, 0),
@@ -604,7 +604,8 @@ class PrototypeData {
             'assets/images/tree_banner.png',
             'assets/images/tree_logo.png',
           ],
-          videoUrl: 'prototype://salman-origins-1938',
+          videoUrl: 'https://www.youtube.com/watch?v=salman1938',
+          publishedDate: '2026-09-01',
           status: 'published',
           createdAt: _seedTimestamp,
           updatedAt: _seedTimestamp,
@@ -619,7 +620,8 @@ class PrototypeData {
             'assets/images/tree_logo.png',
             'assets/images/app_icon.png',
           ],
-          videoUrl: 'prototype://amina-oral-history',
+          videoUrl: 'https://www.youtube.com/watch?v=amina1944',
+          publishedDate: '2026-10-15',
           status: 'published',
           createdAt: _seedTimestamp,
           updatedAt: _seedTimestamp,

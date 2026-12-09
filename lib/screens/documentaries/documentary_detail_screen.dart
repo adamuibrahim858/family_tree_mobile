@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/documentaries/models/documentary.dart';
 import 'package:family_tree_mobile/features/documentaries/repositories/documentary_repository.dart';
+import 'package:family_tree_mobile/features/documentaries/services/documentary_api_service.dart';
 import 'package:family_tree_mobile/screens/documentaries/documentary_form_screen.dart';
 import 'package:family_tree_mobile/widgets/common/app_image.dart';
 import 'package:family_tree_mobile/widgets/documentaries/documentary_video_player.dart';
 import 'package:family_tree_mobile/widgets/galleries/gallery_photo_viewer.dart';
 import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DocumentaryDetailScreen extends StatefulWidget {
   final Documentary documentary;
@@ -18,7 +20,8 @@ class DocumentaryDetailScreen extends StatefulWidget {
   });
 
   @override
-  State<DocumentaryDetailScreen> createState() => _DocumentaryDetailScreenState();
+  State<DocumentaryDetailScreen> createState() =>
+      _DocumentaryDetailScreenState();
 }
 
 class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
@@ -57,7 +60,7 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Delete Documentary'),
         content: const Text(
-          'Are you sure you want to delete this documentary from your local prototype?',
+          'Are you sure you want to delete this documentary? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -91,9 +94,11 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
         Navigator.of(context).pop(true);
       } catch (e) {
         if (!mounted) return;
+        final errorMsg =
+            e is DocumentaryApiException ? e.message : e.toString();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to delete documentary: $e'),
+            content: Text(errorMsg),
             backgroundColor: Colors.red[700],
           ),
         );
@@ -102,6 +107,14 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
           setState(() => _isDeleting = false);
         }
       }
+    }
+  }
+
+  Future<void> _openUrl(String? rawUrl) async {
+    if (rawUrl == null || rawUrl.trim().isEmpty) return;
+    final uri = Uri.tryParse(rawUrl.trim());
+    if (uri != null) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -125,6 +138,13 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         actions: [
+          if (_documentary.hasVideo)
+            IconButton(
+              icon: const Icon(Icons.open_in_browser_rounded,
+                  color: Color(0xFF2D6A4F)),
+              tooltip: 'Open Video Link',
+              onPressed: () => _openUrl(_documentary.videoUrl),
+            ),
           IconButton(
             icon: const Icon(Icons.edit_outlined, color: Color(0xFF2D6A4F)),
             tooltip: 'Edit Documentary',
@@ -267,10 +287,17 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                         ),
                       ],
                       const Spacer(),
-                      if (_documentary.createdAt != null)
+                      if (_documentary.publishedDate != null)
+                        Text(
+                          _documentary.publishedDate!,
+                          style:
+                              TextStyle(fontSize: 12, color: Colors.grey[500]),
+                        )
+                      else if (_documentary.createdAt != null)
                         Text(
                           _formatDate(_documentary.createdAt!),
-                          style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                          style:
+                              TextStyle(fontSize: 12, color: Colors.grey[500]),
                         ),
                     ],
                   ),
@@ -284,6 +311,19 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                   ),
                   const SizedBox(height: 16),
                   if (_documentary.hasVideo) _buildVideoSection(),
+                  if (_documentary.document != null &&
+                      _documentary.document!.isNotEmpty) ...[
+                    OutlinedButton.icon(
+                      onPressed: () => _openUrl(_documentary.document),
+                      icon: const Icon(Icons.picture_as_pdf_outlined),
+                      label: const Text('Open Attached Document'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: const Color(0xFF2D6A4F),
+                        side: const BorderSide(color: Color(0xFF2D6A4F)),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   if (_documentary.content != null &&
                       _documentary.content!.isNotEmpty) ...[
                     const Text(
@@ -401,7 +441,7 @@ class _DocumentaryDetailScreenState extends State<DocumentaryDetailScreen> {
                   ),
                   SizedBox(width: 4),
                   Text(
-                    'Prototype Player',
+                    'In-App Player',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,

@@ -1737,6 +1737,28 @@ class $DocumentariesTable extends Documentaries
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _documentMeta = const VerificationMeta(
+    'document',
+  );
+  @override
+  late final GeneratedColumn<String> document = GeneratedColumn<String>(
+    'document',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _publishedDateMeta = const VerificationMeta(
+    'publishedDate',
+  );
+  @override
+  late final GeneratedColumn<String> publishedDate = GeneratedColumn<String>(
+    'published_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -1787,6 +1809,8 @@ class $DocumentariesTable extends Documentaries
     content,
     photos,
     videoUrl,
+    document,
+    publishedDate,
     status,
     createdAt,
     updatedAt,
@@ -1831,6 +1855,21 @@ class $DocumentariesTable extends Documentaries
       context.handle(
         _videoUrlMeta,
         videoUrl.isAcceptableOrUnknown(data['video_url']!, _videoUrlMeta),
+      );
+    }
+    if (data.containsKey('document')) {
+      context.handle(
+        _documentMeta,
+        document.isAcceptableOrUnknown(data['document']!, _documentMeta),
+      );
+    }
+    if (data.containsKey('published_date')) {
+      context.handle(
+        _publishedDateMeta,
+        publishedDate.isAcceptableOrUnknown(
+          data['published_date']!,
+          _publishedDateMeta,
+        ),
       );
     }
     if (data.containsKey('status')) {
@@ -1895,6 +1934,14 @@ class $DocumentariesTable extends Documentaries
         DriftSqlType.string,
         data['${effectivePrefix}video_url'],
       ),
+      document: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document'],
+      ),
+      publishedDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}published_date'],
+      ),
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -1930,6 +1977,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
   final String? content;
   final List<String> photos;
   final String? videoUrl;
+  final String? document;
+  final String? publishedDate;
   final String? status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -1941,6 +1990,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
     this.content,
     required this.photos,
     this.videoUrl,
+    this.document,
+    this.publishedDate,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -1964,6 +2015,12 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
     }
     if (!nullToAbsent || videoUrl != null) {
       map['video_url'] = Variable<String>(videoUrl);
+    }
+    if (!nullToAbsent || document != null) {
+      map['document'] = Variable<String>(document);
+    }
+    if (!nullToAbsent || publishedDate != null) {
+      map['published_date'] = Variable<String>(publishedDate);
     }
     if (!nullToAbsent || status != null) {
       map['status'] = Variable<String>(status);
@@ -1994,6 +2051,12 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
       videoUrl: videoUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(videoUrl),
+      document: document == null && nullToAbsent
+          ? const Value.absent()
+          : Value(document),
+      publishedDate: publishedDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(publishedDate),
       status: status == null && nullToAbsent
           ? const Value.absent()
           : Value(status),
@@ -2021,6 +2084,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
       content: serializer.fromJson<String?>(json['content']),
       photos: serializer.fromJson<List<String>>(json['photos']),
       videoUrl: serializer.fromJson<String?>(json['videoUrl']),
+      document: serializer.fromJson<String?>(json['document']),
+      publishedDate: serializer.fromJson<String?>(json['publishedDate']),
       status: serializer.fromJson<String?>(json['status']),
       createdAt: serializer.fromJson<DateTime?>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
@@ -2037,6 +2102,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
       'content': serializer.toJson<String?>(content),
       'photos': serializer.toJson<List<String>>(photos),
       'videoUrl': serializer.toJson<String?>(videoUrl),
+      'document': serializer.toJson<String?>(document),
+      'publishedDate': serializer.toJson<String?>(publishedDate),
       'status': serializer.toJson<String?>(status),
       'createdAt': serializer.toJson<DateTime?>(createdAt),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
@@ -2051,6 +2118,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
     Value<String?> content = const Value.absent(),
     List<String>? photos,
     Value<String?> videoUrl = const Value.absent(),
+    Value<String?> document = const Value.absent(),
+    Value<String?> publishedDate = const Value.absent(),
     Value<String?> status = const Value.absent(),
     Value<DateTime?> createdAt = const Value.absent(),
     Value<DateTime?> updatedAt = const Value.absent(),
@@ -2062,6 +2131,10 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
     content: content.present ? content.value : this.content,
     photos: photos ?? this.photos,
     videoUrl: videoUrl.present ? videoUrl.value : this.videoUrl,
+    document: document.present ? document.value : this.document,
+    publishedDate: publishedDate.present
+        ? publishedDate.value
+        : this.publishedDate,
     status: status.present ? status.value : this.status,
     createdAt: createdAt.present ? createdAt.value : this.createdAt,
     updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
@@ -2075,6 +2148,10 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
       content: data.content.present ? data.content.value : this.content,
       photos: data.photos.present ? data.photos.value : this.photos,
       videoUrl: data.videoUrl.present ? data.videoUrl.value : this.videoUrl,
+      document: data.document.present ? data.document.value : this.document,
+      publishedDate: data.publishedDate.present
+          ? data.publishedDate.value
+          : this.publishedDate,
       status: data.status.present ? data.status.value : this.status,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -2093,6 +2170,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
           ..write('content: $content, ')
           ..write('photos: $photos, ')
           ..write('videoUrl: $videoUrl, ')
+          ..write('document: $document, ')
+          ..write('publishedDate: $publishedDate, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2109,6 +2188,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
     content,
     photos,
     videoUrl,
+    document,
+    publishedDate,
     status,
     createdAt,
     updatedAt,
@@ -2124,6 +2205,8 @@ class DocumentaryData extends DataClass implements Insertable<DocumentaryData> {
           other.content == this.content &&
           other.photos == this.photos &&
           other.videoUrl == this.videoUrl &&
+          other.document == this.document &&
+          other.publishedDate == this.publishedDate &&
           other.status == this.status &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -2137,6 +2220,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
   final Value<String?> content;
   final Value<List<String>> photos;
   final Value<String?> videoUrl;
+  final Value<String?> document;
+  final Value<String?> publishedDate;
   final Value<String?> status;
   final Value<DateTime?> createdAt;
   final Value<DateTime?> updatedAt;
@@ -2148,6 +2233,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
     this.content = const Value.absent(),
     this.photos = const Value.absent(),
     this.videoUrl = const Value.absent(),
+    this.document = const Value.absent(),
+    this.publishedDate = const Value.absent(),
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -2160,6 +2247,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
     this.content = const Value.absent(),
     required List<String> photos,
     this.videoUrl = const Value.absent(),
+    this.document = const Value.absent(),
+    this.publishedDate = const Value.absent(),
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -2173,6 +2262,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
     Expression<String>? content,
     Expression<String>? photos,
     Expression<String>? videoUrl,
+    Expression<String>? document,
+    Expression<String>? publishedDate,
     Expression<String>? status,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -2185,6 +2276,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
       if (content != null) 'content': content,
       if (photos != null) 'photos': photos,
       if (videoUrl != null) 'video_url': videoUrl,
+      if (document != null) 'document': document,
+      if (publishedDate != null) 'published_date': publishedDate,
       if (status != null) 'status': status,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -2199,6 +2292,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
     Value<String?>? content,
     Value<List<String>>? photos,
     Value<String?>? videoUrl,
+    Value<String?>? document,
+    Value<String?>? publishedDate,
     Value<String?>? status,
     Value<DateTime?>? createdAt,
     Value<DateTime?>? updatedAt,
@@ -2211,6 +2306,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
       content: content ?? this.content,
       photos: photos ?? this.photos,
       videoUrl: videoUrl ?? this.videoUrl,
+      document: document ?? this.document,
+      publishedDate: publishedDate ?? this.publishedDate,
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -2241,6 +2338,12 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
     if (videoUrl.present) {
       map['video_url'] = Variable<String>(videoUrl.value);
     }
+    if (document.present) {
+      map['document'] = Variable<String>(document.value);
+    }
+    if (publishedDate.present) {
+      map['published_date'] = Variable<String>(publishedDate.value);
+    }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
@@ -2265,6 +2368,8 @@ class DocumentariesCompanion extends UpdateCompanion<DocumentaryData> {
           ..write('content: $content, ')
           ..write('photos: $photos, ')
           ..write('videoUrl: $videoUrl, ')
+          ..write('document: $document, ')
+          ..write('publishedDate: $publishedDate, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -5124,6 +5229,8 @@ typedef $$DocumentariesTableCreateCompanionBuilder =
       Value<String?> content,
       required List<String> photos,
       Value<String?> videoUrl,
+      Value<String?> document,
+      Value<String?> publishedDate,
       Value<String?> status,
       Value<DateTime?> createdAt,
       Value<DateTime?> updatedAt,
@@ -5137,6 +5244,8 @@ typedef $$DocumentariesTableUpdateCompanionBuilder =
       Value<String?> content,
       Value<List<String>> photos,
       Value<String?> videoUrl,
+      Value<String?> document,
+      Value<String?> publishedDate,
       Value<String?> status,
       Value<DateTime?> createdAt,
       Value<DateTime?> updatedAt,
@@ -5180,6 +5289,16 @@ class $$DocumentariesTableFilterComposer
 
   ColumnFilters<String> get videoUrl => $composableBuilder(
     column: $table.videoUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get document => $composableBuilder(
+    column: $table.document,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publishedDate => $composableBuilder(
+    column: $table.publishedDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5243,6 +5362,16 @@ class $$DocumentariesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get document => $composableBuilder(
+    column: $table.document,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publishedDate => $composableBuilder(
+    column: $table.publishedDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
@@ -5290,6 +5419,14 @@ class $$DocumentariesTableAnnotationComposer
 
   GeneratedColumn<String> get videoUrl =>
       $composableBuilder(column: $table.videoUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get document =>
+      $composableBuilder(column: $table.document, builder: (column) => column);
+
+  GeneratedColumn<String> get publishedDate => $composableBuilder(
+    column: $table.publishedDate,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -5343,6 +5480,8 @@ class $$DocumentariesTableTableManager
                 Value<String?> content = const Value.absent(),
                 Value<List<String>> photos = const Value.absent(),
                 Value<String?> videoUrl = const Value.absent(),
+                Value<String?> document = const Value.absent(),
+                Value<String?> publishedDate = const Value.absent(),
                 Value<String?> status = const Value.absent(),
                 Value<DateTime?> createdAt = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
@@ -5354,6 +5493,8 @@ class $$DocumentariesTableTableManager
                 content: content,
                 photos: photos,
                 videoUrl: videoUrl,
+                document: document,
+                publishedDate: publishedDate,
                 status: status,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -5367,6 +5508,8 @@ class $$DocumentariesTableTableManager
                 Value<String?> content = const Value.absent(),
                 required List<String> photos,
                 Value<String?> videoUrl = const Value.absent(),
+                Value<String?> document = const Value.absent(),
+                Value<String?> publishedDate = const Value.absent(),
                 Value<String?> status = const Value.absent(),
                 Value<DateTime?> createdAt = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
@@ -5378,6 +5521,8 @@ class $$DocumentariesTableTableManager
                 content: content,
                 photos: photos,
                 videoUrl: videoUrl,
+                document: document,
+                publishedDate: publishedDate,
                 status: status,
                 createdAt: createdAt,
                 updatedAt: updatedAt,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
+import 'package:family_tree_mobile/features/persons/services/person_api_service.dart';
 import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class ProfileFormScreen extends StatefulWidget {
@@ -281,7 +282,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
 
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Family member added locally.'),
+              content: Text('Family member created successfully.'),
               backgroundColor: Color(0xFF2D6A4F),
               duration: Duration(seconds: 2),
             ),
@@ -310,7 +311,20 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     } catch (e) {
       if (!mounted) return;
 
-      final errorMsg = e is PersonConflictException ? e.message : e.toString();
+      String errorMsg = 'An error occurred while saving profile.';
+      if (e is PersonApiException) {
+        if (e.validationErrors.isNotEmpty) {
+          final firstKey = e.validationErrors.keys.first;
+          final messages = e.validationErrors[firstKey];
+          errorMsg = messages != null && messages.isNotEmpty
+              ? messages.first
+              : e.message;
+        } else {
+          errorMsg = e.message;
+        }
+      } else {
+        errorMsg = e.toString();
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

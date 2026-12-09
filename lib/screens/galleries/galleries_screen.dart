@@ -88,7 +88,7 @@ class _GalleriesScreenState extends State<GalleriesScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Galleries refreshed locally.'),
+            content: Text('Galleries synchronized successfully.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),

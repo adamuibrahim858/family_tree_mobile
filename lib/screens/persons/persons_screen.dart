@@ -94,7 +94,7 @@ class _PersonsScreenState extends State<PersonsScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Family members refreshed locally.'),
+            content: Text('Family members synchronized successfully.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),

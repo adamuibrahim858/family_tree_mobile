@@ -38,7 +38,7 @@ class GallerySyncIndicator extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              isSyncing ? 'Refreshing local galleries...' : syncText,
+              isSyncing ? 'Synchronizing galleries from server...' : syncText,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: isSyncing ? FontWeight.w600 : FontWeight.normal,
@@ -61,21 +61,21 @@ class GallerySyncIndicator extends StatelessWidget {
   }
 
   String _getSyncText(DateTime? syncTime) {
-    if (syncTime == null) return 'Local Prototype Data';
+    if (syncTime == null) return 'Not synced yet';
 
     final now = DateTime.now();
     final difference = now.difference(syncTime);
 
     if (difference.inSeconds < 60) {
-      return 'Local data: Just now';
+      return 'Last synced: Just now';
     } else if (difference.inMinutes < 60) {
-      return 'Local data: ${difference.inMinutes}m ago';
+      return 'Last synced: ${difference.inMinutes}m ago';
     } else if (syncTime.year == now.year &&
         syncTime.month == now.month &&
         syncTime.day == now.day) {
-      return 'Local data: Today, ${_formatTime(syncTime)}';
+      return 'Last synced: Today, ${_formatTime(syncTime)}';
     } else {
-      return 'Local data: ${_formatDate(syncTime)}, ${_formatTime(syncTime)}';
+      return 'Last synced: ${_formatDate(syncTime)}, ${_formatTime(syncTime)}';
     }
   }
 

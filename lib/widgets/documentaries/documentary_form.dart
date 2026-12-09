@@ -3,12 +3,14 @@ import 'package:family_tree_mobile/features/documentaries/models/documentary.dar
 
 class DocumentaryForm extends StatefulWidget {
   final Documentary? initial;
+  final int? defaultPersonId;
   final bool isSubmitting;
   final void Function(Map<String, dynamic> data) onSubmit;
 
   const DocumentaryForm({
     super.key,
     this.initial,
+    this.defaultPersonId,
     this.isSubmitting = false,
     required this.onSubmit,
   });
@@ -24,6 +26,8 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
   late final TextEditingController _contentController;
   late final TextEditingController _photosController;
   late final TextEditingController _videoUrlController;
+  late final TextEditingController _documentController;
+  late final TextEditingController _publishedDateController;
   late final TextEditingController _personIdController;
 
   String _status = 'published';
@@ -34,13 +38,15 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     final doc = widget.initial;
     _titleController = TextEditingController(text: doc?.title ?? '');
     _contentController = TextEditingController(text: doc?.content ?? '');
-    _photosController = TextEditingController(
-      text: doc?.photos.join(', ') ?? '',
-    );
+    _photosController = TextEditingController(text: doc?.photos.join(', ') ?? '');
     _videoUrlController = TextEditingController(text: doc?.videoUrl ?? '');
-    _personIdController = TextEditingController(
-      text: doc?.personId != null ? doc!.personId.toString() : '',
-    );
+    _documentController = TextEditingController(text: doc?.document ?? '');
+    _publishedDateController =
+        TextEditingController(text: doc?.publishedDate ?? '');
+    final initialPersonId = doc?.personId ?? widget.defaultPersonId ?? 1;
+    _personIdController =
+        TextEditingController(text: initialPersonId.toString());
+
     if (doc?.status != null && doc!.status!.isNotEmpty) {
       _status = doc.status!.toLowerCase();
       if (!['published', 'draft', 'archived'].contains(_status)) {
@@ -55,6 +61,8 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
     _contentController.dispose();
     _photosController.dispose();
     _videoUrlController.dispose();
+    _documentController.dispose();
+    _publishedDateController.dispose();
     _personIdController.dispose();
     super.dispose();
   }
@@ -68,17 +76,21 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
         .where((s) => s.isNotEmpty)
         .toList();
 
-    final personId = int.tryParse(_personIdController.text.trim());
+    final personId = int.tryParse(_personIdController.text.trim()) ?? 1;
     final videoUrl = _videoUrlController.text.trim();
+    final document = _documentController.text.trim();
+    final publishedDate = _publishedDateController.text.trim();
     final content = _contentController.text.trim();
 
     final data = <String, dynamic>{
+      'person_id': personId,
       'title': _titleController.text.trim(),
+      'content': content,
       'status': _status,
-      if (content.isNotEmpty) 'content': content,
       if (photos.isNotEmpty) 'photos': photos,
       if (videoUrl.isNotEmpty) 'video_url': videoUrl,
-      'person_id': ?personId,
+      if (document.isNotEmpty) 'document': document,
+      if (publishedDate.isNotEmpty) 'published_date': publishedDate,
     };
 
     widget.onSubmit(data);
@@ -91,7 +103,6 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          // Title Field
           _buildSectionTitle('Title *'),
           TextFormField(
             controller: _titleController,
@@ -108,11 +119,9 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
           ),
           const SizedBox(height: 20),
 
-          // Status & Person ID Row
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Status Dropdown
               Expanded(
                 flex: 3,
                 child: Column(
@@ -125,15 +134,9 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
                         prefixIcon: Icons.flag_outlined,
                       ),
                       items: const [
-                        DropdownMenuItem(
-                          value: 'published',
-                          child: Text('Published'),
-                        ),
+                        DropdownMenuItem(value: 'published', child: Text('Published')),
                         DropdownMenuItem(value: 'draft', child: Text('Draft')),
-                        DropdownMenuItem(
-                          value: 'archived',
-                          child: Text('Archived'),
-                        ),
+                        DropdownMenuItem(value: 'archived', child: Text('Archived')),
                       ],
                       onChanged: (val) {
                         if (val != null) setState(() => _status = val);
@@ -143,20 +146,26 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
                 ),
               ),
               const SizedBox(width: 12),
-              // Person ID Field
               Expanded(
                 flex: 2,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSectionTitle('Person ID'),
+                    _buildSectionTitle('Person ID *'),
                     TextFormField(
                       controller: _personIdController,
                       keyboardType: TextInputType.number,
                       decoration: _inputDecoration(
-                        hintText: 'Optional',
+                        hintText: 'e.g. 1',
                         prefixIcon: Icons.person_outline,
                       ),
+                      validator: (value) {
+                        final parsed = int.tryParse((value ?? '').trim());
+                        if (parsed == null || parsed <= 0) {
+                          return 'Valid ID required';
+                        }
+                        return null;
+                      },
                     ),
                   ],
                 ),
@@ -165,8 +174,7 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
           ),
           const SizedBox(height: 20),
 
-          // Content Field
-          _buildSectionTitle('Content / Narrative'),
+          _buildSectionTitle('Content / Narrative *'),
           TextFormField(
             controller: _contentController,
             maxLines: 5,
@@ -174,35 +182,58 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
               hintText: 'Share stories, history, memories...',
               alignLabelWithHint: true,
             ),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Content is required';
+              }
+              return null;
+            },
           ),
           const SizedBox(height: 20),
 
-          // Photos Field
           _buildSectionTitle('Photo URLs (comma-separated)'),
           TextFormField(
             controller: _photosController,
             maxLines: 2,
             decoration: _inputDecoration(
-              hintText:
-                  'https://example.com/img1.jpg, https://example.com/img2.jpg',
+              hintText: 'https://example.com/img1.jpg, https://example.com/img2.jpg',
               prefixIcon: Icons.photo_camera_back_outlined,
             ),
           ),
           const SizedBox(height: 20),
 
-          // Video URL Field
-          _buildSectionTitle('Video Reference (optional)'),
+          _buildSectionTitle('Video URL (optional)'),
           TextFormField(
             controller: _videoUrlController,
             keyboardType: TextInputType.url,
             decoration: _inputDecoration(
-              hintText: 'prototype://sample-video or local reference',
+              hintText: 'https://www.youtube.com/watch?v=...',
               prefixIcon: Icons.video_collection_outlined,
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          _buildSectionTitle('Document URL (optional)'),
+          TextFormField(
+            controller: _documentController,
+            keyboardType: TextInputType.url,
+            decoration: _inputDecoration(
+              hintText: 'https://example.com/archive.pdf',
+              prefixIcon: Icons.picture_as_pdf_outlined,
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          _buildSectionTitle('Published Date (YYYY-MM-DD, optional)'),
+          TextFormField(
+            controller: _publishedDateController,
+            decoration: _inputDecoration(
+              hintText: '2026-11-30',
+              prefixIcon: Icons.calendar_today_outlined,
             ),
           ),
           const SizedBox(height: 32),
 
-          // Submit Button
           SizedBox(
             height: 50,
             child: ElevatedButton(
@@ -264,18 +295,19 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
       hintText: hintText,
       hintStyle: TextStyle(fontSize: 14, color: Colors.grey[400]),
       prefixIcon: prefixIcon != null
-          ? Icon(prefixIcon, size: 20, color: const Color(0xFF2D6A4F))
+          ? Icon(prefixIcon, color: const Color(0xFF2D6A4F), size: 20)
           : null,
+      alignLabelWithHint: alignLabelWithHint,
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFD8E2DC)),
+        borderSide: const BorderSide(color: Color(0xFFDDE5DF)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFD8E2DC)),
+        borderSide: const BorderSide(color: Color(0xFFDDE5DF)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -283,11 +315,7 @@ class _DocumentaryFormState extends State<DocumentaryForm> {
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.redAccent),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+        borderSide: BorderSide(color: Colors.red[400]!, width: 1.2),
       ),
     );
   }

@@ -1,34 +1,103 @@
-import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/core/database/database.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
+import 'package:family_tree_mobile/features/events/services/event_api_service.dart';
 
 class EventRepository {
+  final EventApiService _apiService;
   final AppDatabase _db;
 
-  EventRepository({AppDatabase? database}) : _db = database ?? AppDatabase.instance;
+  EventRepository({
+    EventApiService? apiService,
+    AppDatabase? database,
+  })  : _apiService = apiService ?? EventApiService(),
+        _db = database ?? AppDatabase.instance;
 
   Future<void> _prepare() => _db.ensureSeeded();
 
-  /// Reads events directly from the local SQLite database.
   Future<List<Event>> getCachedEvents() async {
     await _prepare();
     final rows = await _db.getAllEventRows();
     return rows.map((row) => eventDataToEvent(row)).toList();
   }
 
-  /// Alias for [getCachedEvents].
   Future<List<Event>> getEvents() => getCachedEvents();
 
-  /// Refreshes local prototype events if the database is empty.
   Future<void> syncEvents() async {
     await _prepare();
-    final existing = await _db.getAllEventRows();
-    if (existing.isEmpty) {
-      await _db.saveEvents(PrototypeData.events, DateTime.now());
-    }
+    final profileRow = await _db.getLocalProfileRow();
+    final remoteEvents = await _apiService.fetchEvents(
+      page: 1,
+      perPage: 100,
+      sortField: 'starts_at',
+      sortDirection: 'asc',
+      token: profileRow?.token,
+    );
+
+    final now = DateTime.now();
+    await _db.saveEvents(remoteEvents, now);
+    await _db.removeStaleEvents(remoteEvents.map((e) => e.id).toList());
   }
 
-  /// Retrieves the last local update timestamp.
+  Future<Event> rsvpEvent(
+    int eventId,
+    String status, {
+    String? token,
+  }) async {
+    await _prepare();
+    final effectiveToken = token ?? (await _db.getLocalProfileRow())?.token;
+    if (effectiveToken != null && effectiveToken.trim().isNotEmpty) {
+      await _apiService.rsvpEvent(
+        eventId: eventId,
+        status: status,
+        token: effectiveToken,
+      );
+    }
+
+    final events = await getCachedEvents();
+    final current = events.firstWhere((e) => e.id == eventId);
+    final oldStatus = current.userRsvpStatus;
+    final oldSummary = current.rsvpSummary ??
+        const RsvpSummary(attending: 0, maybe: 0, declined: 0, total: 0);
+
+    int attending = oldSummary.attending;
+    int maybe = oldSummary.maybe;
+    int declined = oldSummary.declined;
+
+    if (oldStatus == 'attending' && attending > 0) attending--;
+    if (oldStatus == 'maybe' && maybe > 0) maybe--;
+    if (oldStatus == 'declined' && declined > 0) declined--;
+
+    if (status == 'attending') attending++;
+    if (status == 'maybe') maybe++;
+    if (status == 'declined') declined++;
+
+    final updated = Event(
+      id: current.id,
+      title: current.title,
+      type: current.type,
+      description: current.description,
+      startsAt: current.startsAt,
+      endsAt: current.endsAt,
+      location: current.location,
+      status: current.status,
+      createdBy: current.createdBy,
+      creator: current.creator,
+      rsvpSummary: RsvpSummary(
+        attending: attending,
+        maybe: maybe,
+        declined: declined,
+        total: attending + maybe + declined,
+      ),
+      userRsvpStatus: status,
+      participants: current.participants,
+      createdAt: current.createdAt,
+      updatedAt: DateTime.now(),
+    );
+
+    await _db.saveEvents([updated], DateTime.now());
+    return updated;
+  }
+
   Future<DateTime?> getLastSyncedAt() async {
     await _prepare();
     return _db.getLastSyncedTime();

@@ -4,10 +4,12 @@ import 'package:family_tree_mobile/features/events/models/event.dart';
 
 class EventCard extends StatelessWidget {
   final Event event;
+  final ValueChanged<String>? onRsvp;
 
   const EventCard({
     super.key,
     required this.event,
+    this.onRsvp,
   });
 
   @override
@@ -175,9 +177,60 @@ class EventCard extends StatelessWidget {
                 ),
               ),
             ],
+            if (onRsvp != null && event.status.toLowerCase() == 'scheduled') ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  _buildRsvpActionChip(
+                    statusKey: 'attending',
+                    label: 'Attending',
+                    selected: event.userRsvpStatus == 'attending',
+                    activeColor: const Color(0xFF2D6A4F),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildRsvpActionChip(
+                    statusKey: 'maybe',
+                    label: 'Maybe',
+                    selected: event.userRsvpStatus == 'maybe',
+                    activeColor: Colors.orange[800]!,
+                  ),
+                  const SizedBox(width: 8),
+                  _buildRsvpActionChip(
+                    statusKey: 'declined',
+                    label: 'Decline',
+                    selected: event.userRsvpStatus == 'declined',
+                    activeColor: Colors.red[700]!,
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildRsvpActionChip({
+    required String statusKey,
+    required String label,
+    required bool selected,
+    required Color activeColor,
+  }) {
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: selected ? Colors.white : activeColor,
+        ),
+      ),
+      selected: selected,
+      selectedColor: activeColor,
+      backgroundColor: activeColor.withValues(alpha: 0.08),
+      side: BorderSide(color: activeColor.withValues(alpha: 0.3)),
+      visualDensity: VisualDensity.compact,
+      onSelected: (_) => onRsvp?.call(statusKey),
     );
   }
 

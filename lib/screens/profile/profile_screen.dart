@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/features/auth/services/auth_api_service.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
+import 'package:family_tree_mobile/screens/auth/auth_screen.dart';
 import 'package:family_tree_mobile/screens/profile/profile_form_screen.dart';
 import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 import 'package:family_tree_mobile/widgets/profile/profile_avatar.dart';
@@ -21,6 +23,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final PersonRepository _repository;
   Person? _profile;
+  bool _hasToken = false;
   bool _isLoading = true;
   bool _isSyncing = false;
 
@@ -36,9 +39,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     setState(() => _isLoading = true);
     try {
       final local = await _repository.getLocalProfile();
+      final token = await _repository.getLocalProfileToken();
       if (mounted) {
         setState(() {
           _profile = local;
+          _hasToken = token != null && token.trim().isNotEmpty;
           _isLoading = false;
         });
       }
@@ -46,6 +51,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
       }
+    }
+  }
+
+  Future<void> _openAuth() async {
+    final signedIn = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AuthScreen(personRepository: _repository),
+      ),
+    );
+    if (signedIn == true && mounted) {
+      _loadLocalProfile();
+    }
+  }
+
+  Future<void> _signOut() async {
+    final token = await _repository.getLocalProfileToken();
+    if (token != null && token.isNotEmpty) {
+      try {
+        await AuthApiService().logout(token);
+      } catch (_) {}
+    }
+    await _repository.clearAuthToken();
+    if (mounted) {
+      setState(() => _hasToken = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Signed out of family-app.'),
+          backgroundColor: Color(0xFF2D6A4F),
+        ),
+      );
     }
   }
 
@@ -65,7 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Profile refreshed locally.'),
+            content: Text('Profile synchronized with server.'),
             backgroundColor: Color(0xFF2D6A4F),
             duration: Duration(seconds: 2),
           ),
@@ -148,6 +183,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         actions: [
+          IconButton(
+            key: const Key('profile_auth_button'),
+            icon: Icon(
+              _hasToken ? Icons.logout_rounded : Icons.login_rounded,
+              color: const Color(0xFF2D6A4F),
+            ),
+            tooltip: _hasToken ? 'Sign Out' : 'Sign In to family-app',
+            onPressed: _hasToken ? _signOut : _openAuth,
+          ),
           if (_profile != null) ...[
             IconButton(
               key: const Key('profile_sync_button'),

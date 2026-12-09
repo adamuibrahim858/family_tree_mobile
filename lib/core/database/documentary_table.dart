@@ -10,6 +10,8 @@ class Documentaries extends Table {
   // Reuses StringListConverter defined in gallery_table.dart
   TextColumn get photos => text().map(const StringListConverter())();
   TextColumn get videoUrl => text().nullable()();
+  TextColumn get document => text().nullable()();
+  TextColumn get publishedDate => text().nullable()();
   TextColumn get status => text().nullable()();
   DateTimeColumn get createdAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime().nullable()();

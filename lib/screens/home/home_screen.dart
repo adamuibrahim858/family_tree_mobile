@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/features/dashboard/services/dashboard_api_service.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 
 import '../../widgets/family_summary_card.dart';
@@ -85,6 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
           }
         });
       }
+      _refreshDashboardStatsSilently();
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -92,6 +94,17 @@ class _HomeScreenState extends State<HomeScreen> {
           _hasProfile = false;
         });
       }
+    }
+  }
+
+  Future<void> _refreshDashboardStatsSilently() async {
+    try {
+      final stats = await DashboardApiService().fetchStatistics();
+      if (mounted && stats.totalPersons > 0) {
+        setState(() => _memberCount = stats.totalPersons);
+      }
+    } catch (_) {
+      // Offline fallback keeps local Drift count
     }
   }
 
