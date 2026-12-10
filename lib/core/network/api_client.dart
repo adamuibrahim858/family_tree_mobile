@@ -1,16 +1,20 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
+import 'package:family_tree_mobile/core/security/secure_token_storage.dart';
 
 class ApiClient {
   late final Dio _dio;
+  final SecureTokenStorage _tokenStorage;
 
-  ApiClient({Dio? dio}) {
+  ApiClient({
+    Dio? dio,
+    SecureTokenStorage? tokenStorage,
+  }) : _tokenStorage = tokenStorage ?? SecureTokenStorage.instance {
     if (dio != null) {
       _dio = dio;
     } else {
-      String baseUrl =
-          dotenv.env['API_BASE_URL'] ?? 'http://127.0.0.1:8000/api';
-      if (!baseUrl.endsWith('/')) {
+      String baseUrl = AppConfig.apiBaseUrl;
+      if (baseUrl.isNotEmpty && !baseUrl.endsWith('/')) {
         baseUrl = '$baseUrl/';
       }
 
@@ -22,6 +26,35 @@ class ApiClient {
           headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json',
+          },
+        ),
+      );
+
+      // Automatically attach the Sanctum Bearer token from encrypted storage
+      // whenever a request does not already specify an Authorization header.
+      _dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) async {
+            final hasAuth = options.headers.keys.any(
+              (k) => k.toLowerCase() == 'authorization',
+            );
+            if (!hasAuth) {
+              final token = await _tokenStorage.readToken();
+              if (token != null && token.isNotEmpty) {
+                options.headers['Authorization'] = 'Bearer $token';
+              }
+            }
+            handler.next(options);
+          },
+          onError: (error, handler) async {
+            final status = error.response?.statusCode;
+            final hadAuth = error.requestOptions.headers.keys.any(
+              (k) => k.toLowerCase() == 'authorization',
+            );
+            if (status == 401 && hadAuth) {
+              await _tokenStorage.deleteToken();
+            }
+            handler.next(error);
           },
         ),
       );

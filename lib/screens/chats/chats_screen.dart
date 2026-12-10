@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:family_tree_mobile/core/data/prototype_data.dart';
+import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 import 'package:family_tree_mobile/widgets/home_bottom_navigation.dart';
 
 class ChatsScreen extends StatefulWidget {
-  const ChatsScreen({super.key});
+  final PersonRepository? personRepository;
+
+  const ChatsScreen({super.key, this.personRepository});
 
   @override
   State<ChatsScreen> createState() => _ChatsScreenState();
@@ -12,6 +15,8 @@ class ChatsScreen extends StatefulWidget {
 class _ChatsScreenState extends State<ChatsScreen> {
   late final List<FamilyChatRoom> _rooms;
   final Map<String, List<ChatMessageItem>> _localMessages = {};
+  String _senderName = 'Family Member';
+  String _senderInitials = 'FM';
 
   @override
   void initState() {
@@ -20,6 +25,20 @@ class _ChatsScreenState extends State<ChatsScreen> {
     for (final room in _rooms) {
       _localMessages[room.id] = List.of(room.messages);
     }
+    _loadSenderProfile();
+  }
+
+  Future<void> _loadSenderProfile() async {
+    try {
+      final repo = widget.personRepository ?? PersonRepository();
+      final profile = await repo.getLocalProfile();
+      if (profile != null && mounted) {
+        setState(() {
+          _senderName = profile.shortName;
+          _senderInitials = profile.initials;
+        });
+      }
+    } catch (_) {}
   }
 
   void _openRoom(FamilyChatRoom room) {
@@ -33,8 +52,8 @@ class _ChatsScreenState extends State<ChatsScreen> {
               _localMessages[room.id]!.add(
                 ChatMessageItem(
                   id: 'local_${DateTime.now().millisecondsSinceEpoch}',
-                  senderName: 'Dr. Ibrahim',
-                  senderInitials: 'IS',
+                  senderName: _senderName,
+                  senderInitials: _senderInitials,
                   text: text,
                   time: 'Now',
                   isMe: true,

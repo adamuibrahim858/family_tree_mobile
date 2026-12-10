@@ -352,6 +352,15 @@ class _TreeScreenState extends State<TreeScreen> {
           ),
         ),
         actions: [
+          IconButton(
+            key: const Key('tree_merge_button'),
+            tooltip: 'Merge & Relate',
+            icon: const Icon(
+              Icons.compare_arrows_rounded,
+              color: Color(0xFF2D6A4F),
+            ),
+            onPressed: () => Navigator.pushNamed(context, '/merge'),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: SegmentedButton<bool>(

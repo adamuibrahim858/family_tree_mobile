@@ -24,14 +24,21 @@ class GalleryRepository {
 
   Future<void> syncGalleries() async {
     await _prepare();
-    final remoteGalleries = await _apiService.fetchGalleries(
-      page: 1,
-      perPage: 100,
-    );
+    const perPage = 100;
+    final allRemote = <Gallery>[];
+
+    for (var page = 1; page <= 50; page++) {
+      final batch = await _apiService.fetchGalleries(
+        page: page,
+        perPage: perPage,
+      );
+      allRemote.addAll(batch);
+      if (batch.length < perPage) break;
+    }
 
     final now = DateTime.now();
-    await _db.saveGalleries(remoteGalleries, now);
-    await _db.removeStaleGalleries(remoteGalleries.map((g) => g.id).toList());
+    await _db.saveGalleries(allRemote, now);
+    await _db.removeStaleGalleries(allRemote.map((g) => g.id).toList());
   }
 
   Future<DateTime?> getLastSyncedAt() async {

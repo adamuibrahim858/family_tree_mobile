@@ -1,4 +1,4 @@
-package com.example.family_tree
+package ng.salmanfamily.app
 
 import io.flutter.embedding.android.FlutterActivity
 

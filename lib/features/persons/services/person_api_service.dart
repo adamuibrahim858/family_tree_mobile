@@ -155,6 +155,30 @@ class PersonApiService {
     }
   }
 
+  Future<Map<String, dynamic>?> fetchRelationship(
+    int personAId,
+    int personBId, {
+    String? token,
+  }) async {
+    try {
+      final response = await _apiClient.get(
+        'persons/relationship',
+        queryParameters: {'person_a': personAId, 'person_b': personBId},
+        token: token,
+      );
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        final map = response.data as Map<String, dynamic>;
+        final data = map['data'];
+        if (data is Map<String, dynamic>) {
+          return data;
+        }
+      }
+      return null;
+    } on DioException catch (e) {
+      throw _dioException(e, 'fetching relationship');
+    }
+  }
+
   List<Person> _parseList(dynamic data, int? statusCode) {
     if (data is Map<String, dynamic> && data.containsKey('data')) {
       final rawList = data['data'];

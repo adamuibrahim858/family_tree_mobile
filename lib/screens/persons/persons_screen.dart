@@ -298,6 +298,15 @@ class _PersonsScreenState extends State<PersonsScreen> {
         ),
         actions: [
           IconButton(
+            key: const Key('persons_merge_button'),
+            icon: const Icon(
+              Icons.compare_arrows_rounded,
+              color: Color(0xFF2D6A4F),
+            ),
+            tooltip: 'Find Relationship',
+            onPressed: () => Navigator.pushNamed(context, '/merge'),
+          ),
+          IconButton(
             icon: _isSyncing
                 ? const SizedBox(
                     width: 20,
@@ -451,57 +460,62 @@ class _PersonsScreenState extends State<PersonsScreen> {
           ),
         ],
       ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: ProfileAvatar(
-          imageUrl: person.passport,
-          initials: person.initials,
-          radius: 24,
-        ),
-        title: Text(
-          person.fullName,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF141C17),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          leading: ProfileAvatar(
+            imageUrl: person.passport,
+            initials: person.initials,
+            radius: 24,
           ),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (person.occupation != null && person.occupation!.isNotEmpty) ...[
-              const SizedBox(height: 2),
-              Text(
-                person.occupation!,
-                style: const TextStyle(fontSize: 12, color: Color(0xFF6B7570)),
-              ),
-            ],
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                if (person.state != null && person.state!.isNotEmpty) ...[
-                  const Icon(Icons.location_on_outlined, size: 13, color: Color(0xFF2D6A4F)),
-                  const SizedBox(width: 3),
-                  Text(
-                    person.state!,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF2D6A4F)),
-                  ),
-                  const SizedBox(width: 8),
-                ],
+          title: Text(
+            person.fullName,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF141C17),
+            ),
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (person.occupation != null && person.occupation!.isNotEmpty) ...[
+                const SizedBox(height: 2),
                 Text(
-                  person.gender.toUpperCase(),
-                  style: const TextStyle(fontSize: 11, color: Color(0xFF9CA3AF), fontWeight: FontWeight.w600),
+                  person.occupation!,
+                  style: const TextStyle(fontSize: 12, color: Color(0xFF6B7570)),
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  if (person.state != null && person.state!.isNotEmpty) ...[
+                    const Icon(Icons.location_on_outlined, size: 13, color: Color(0xFF2D6A4F)),
+                    const SizedBox(width: 3),
+                    Text(
+                      person.state!,
+                      style: const TextStyle(fontSize: 12, color: Color(0xFF2D6A4F)),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Text(
+                    person.gender.toUpperCase(),
+                    style: const TextStyle(fontSize: 11, color: Color(0xFF9CA3AF), fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          trailing: const Icon(
+            Icons.chevron_right_rounded,
+            color: Color(0xFF9CA3AF),
+            size: 20,
+          ),
+          onTap: () => _showPersonDetailsModal(person),
         ),
-        trailing: const Icon(
-          Icons.chevron_right_rounded,
-          color: Color(0xFF9CA3AF),
-          size: 20,
-        ),
-        onTap: () => _showPersonDetailsModal(person),
       ),
     );
   }

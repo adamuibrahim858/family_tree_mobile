@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
 import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/features/notifications/models/system_notification.dart';
 import 'package:family_tree_mobile/features/notifications/services/notification_api_service.dart';
@@ -30,19 +31,24 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     super.initState();
     _apiService = widget.apiService ?? NotificationApiService();
     _personRepo = widget.personRepository ?? PersonRepository();
-    _items = PrototypeData.notifications
-        .asMap()
-        .entries
-        .map(
-          (entry) => SystemNotification(
-            id: entry.key + 1,
-            title: entry.value.title,
-            body: entry.value.body,
-            data: {'category': entry.value.category, 'time': entry.value.timeAgo},
-            status: entry.value.isRead ? 'read' : 'unread',
-          ),
-        )
-        .toList();
+    _items = AppConfig.enableDemoData
+        ? PrototypeData.notifications
+            .asMap()
+            .entries
+            .map(
+              (entry) => SystemNotification(
+                id: entry.key + 1,
+                title: entry.value.title,
+                body: entry.value.body,
+                data: {'category': entry.value.category, 'time': entry.value.timeAgo},
+                status: entry.value.isRead ? 'read' : 'unread',
+              ),
+            )
+            .toList()
+        : <SystemNotification>[];
+    if (!AppConfig.enableDemoData) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncNotifications());
+    }
   }
 
   Future<void> _syncNotifications() async {

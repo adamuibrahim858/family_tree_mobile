@@ -79,7 +79,11 @@ class _AuthScreenState extends State<AuthScreen> {
           backgroundColor: const Color(0xFF2D6A4F),
         ),
       );
-      Navigator.of(context).pop(true);
+      if (Navigator.of(context).canPop()) {
+        Navigator.of(context).pop(true);
+      } else {
+        Navigator.of(context).pushReplacementNamed('/home');
+      }
     } catch (e) {
       if (!mounted) return;
       String message = e.toString();

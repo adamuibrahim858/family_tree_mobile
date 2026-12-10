@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
 import 'package:family_tree_mobile/features/dashboard/services/dashboard_api_service.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
 
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   late final PersonRepository _repository;
   String _userName = 'Family Member';
   bool _hasProfile = true;
-  int _memberCount = 12;
+  int _memberCount = 0;
 
   static const _features = [
     _FeatureItem(
@@ -58,6 +59,12 @@ class _HomeScreenState extends State<HomeScreen> {
       icon: Icons.chat_bubble_outline_rounded,
       subtitle: 'Connect and chat with family',
       route: '/chats',
+    ),
+    _FeatureItem(
+      title: 'Merge & Relate',
+      icon: Icons.compare_arrows_rounded,
+      subtitle: 'Find how two members are related',
+      route: '/merge',
     ),
   ];
 
@@ -241,10 +248,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildFeaturesGrid(BuildContext context) {
+    final visibleFeatures = AppConfig.enableDemoData
+        ? _features
+        : _features.where((f) => f.route != '/chats').toList();
+
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _features.length,
+      itemCount: visibleFeatures.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 14,
@@ -252,7 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
         childAspectRatio: 1.15,
       ),
       itemBuilder: (context, index) {
-        final feature = _features[index];
+        final feature = visibleFeatures[index];
         return HomeFeatureCard(
           icon: feature.icon,
           title: feature.title,

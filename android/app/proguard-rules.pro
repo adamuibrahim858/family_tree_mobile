@@ -1,0 +1,11 @@
+# Keep Flutter, Drift SQLite, MediaKit, and Secure Storage classes during R8 minification
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.** { *; }
+-keep class io.flutter.plugins.** { *; }
+-keep class com.it_nomads.fluttersecurestorage.** { *; }
+-keep class com.alexmercerind.media_kit_video.** { *; }
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.android.play.core.**

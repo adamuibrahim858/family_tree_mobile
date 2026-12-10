@@ -1,18 +1,28 @@
 import 'package:family_tree_mobile/core/database/database.dart';
+import 'package:family_tree_mobile/core/security/secure_token_storage.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
 import 'package:family_tree_mobile/features/events/services/event_api_service.dart';
 
 class EventRepository {
   final EventApiService _apiService;
   final AppDatabase _db;
+  final SecureTokenStorage _tokenStorage;
 
   EventRepository({
     EventApiService? apiService,
     AppDatabase? database,
+    SecureTokenStorage? tokenStorage,
   })  : _apiService = apiService ?? EventApiService(),
-        _db = database ?? AppDatabase.instance;
+        _db = database ?? AppDatabase.instance,
+        _tokenStorage = tokenStorage ?? SecureTokenStorage.instance;
 
   Future<void> _prepare() => _db.ensureSeeded();
+
+  Future<String?> _readToken() async {
+    final secure = await _tokenStorage.readToken();
+    if (secure != null && secure.isNotEmpty) return secure;
+    return (await _db.getLocalProfileRow())?.token;
+  }
 
   Future<List<Event>> getCachedEvents() async {
     await _prepare();
@@ -24,18 +34,25 @@ class EventRepository {
 
   Future<void> syncEvents() async {
     await _prepare();
-    final profileRow = await _db.getLocalProfileRow();
-    final remoteEvents = await _apiService.fetchEvents(
-      page: 1,
-      perPage: 100,
-      sortField: 'starts_at',
-      sortDirection: 'asc',
-      token: profileRow?.token,
-    );
+    final token = await _readToken();
+    const perPage = 100;
+    final allRemote = <Event>[];
+
+    for (var page = 1; page <= 50; page++) {
+      final batch = await _apiService.fetchEvents(
+        page: page,
+        perPage: perPage,
+        sortField: 'starts_at',
+        sortDirection: 'asc',
+        token: token,
+      );
+      allRemote.addAll(batch);
+      if (batch.length < perPage) break;
+    }
 
     final now = DateTime.now();
-    await _db.saveEvents(remoteEvents, now);
-    await _db.removeStaleEvents(remoteEvents.map((e) => e.id).toList());
+    await _db.saveEvents(allRemote, now);
+    await _db.removeStaleEvents(allRemote.map((e) => e.id).toList());
   }
 
   Future<Event> rsvpEvent(
@@ -44,7 +61,7 @@ class EventRepository {
     String? token,
   }) async {
     await _prepare();
-    final effectiveToken = token ?? (await _db.getLocalProfileRow())?.token;
+    final effectiveToken = token ?? await _readToken();
     if (effectiveToken != null && effectiveToken.trim().isNotEmpty) {
       await _apiService.rsvpEvent(
         eventId: eventId,

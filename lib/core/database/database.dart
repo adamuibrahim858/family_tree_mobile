@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
 import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/features/events/models/event.dart';
 import 'package:family_tree_mobile/features/galleries/models/gallery.dart';
@@ -31,9 +32,12 @@ class AppDatabase extends _$AppDatabase {
     return _instance!;
   }
 
-  /// Ensures static prototype data is populated once when running the app.
+  /// Ensures static prototype data is populated once in debug/demo mode only.
+  /// Production release builds skip prototype seeding automatically.
   Future<void> ensureSeeded() {
-    if (!_autoSeedPrototype) return Future.value();
+    if (!_autoSeedPrototype || !AppConfig.enableDemoData) {
+      return Future.value();
+    }
     return _seedFuture ??= PrototypeData.seedIfEmpty(this);
   }
 

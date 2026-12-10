@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
 import 'package:family_tree_mobile/core/data/prototype_data.dart';
 import 'package:family_tree_mobile/features/histories/models/family_history.dart';
 import 'package:family_tree_mobile/features/histories/services/history_api_service.dart';
@@ -22,17 +23,22 @@ class _HistoriesScreenState extends State<HistoriesScreen> {
   void initState() {
     super.initState();
     _apiService = widget.apiService ?? HistoryApiService();
-    _entries = PrototypeData.histories
-        .map(
-          (e) => FamilyHistory(
-            id: e.id,
-            title: e.title,
-            content: '${e.subtitle}\n\n${e.description}',
-            periodStart: '${e.year}-01-01',
-            status: e.category,
-          ),
-        )
-        .toList();
+    _entries = AppConfig.enableDemoData
+        ? PrototypeData.histories
+            .map(
+              (e) => FamilyHistory(
+                id: e.id,
+                title: e.title,
+                content: '${e.subtitle}\n\n${e.description}',
+                periodStart: '${e.year}-01-01',
+                status: e.category,
+              ),
+            )
+            .toList()
+        : <FamilyHistory>[];
+    if (!AppConfig.enableDemoData) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncHistories());
+    }
   }
 
   Future<void> _syncHistories() async {

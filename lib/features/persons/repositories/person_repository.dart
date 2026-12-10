@@ -1,4 +1,5 @@
 import 'package:family_tree_mobile/core/database/database.dart';
+import 'package:family_tree_mobile/core/security/secure_token_storage.dart';
 import 'package:family_tree_mobile/features/auth/services/auth_api_service.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/services/person_api_service.dart';
@@ -18,12 +19,15 @@ class ProfileSaveResult {
 class PersonRepository {
   final PersonApiService _apiService;
   final AppDatabase _db;
+  final SecureTokenStorage _tokenStorage;
 
   PersonRepository({
     PersonApiService? apiService,
     AppDatabase? database,
+    SecureTokenStorage? tokenStorage,
   })  : _apiService = apiService ?? PersonApiService(),
-        _db = database ?? AppDatabase.instance;
+        _db = database ?? AppDatabase.instance,
+        _tokenStorage = tokenStorage ?? SecureTokenStorage.instance;
 
   Future<void> _prepare() => _db.ensureSeeded();
 
@@ -48,41 +52,44 @@ class PersonRepository {
 
   Future<String?> getLocalProfileToken() async {
     await _prepare();
+    final secureToken = await _tokenStorage.readToken();
+    if (secureToken != null && secureToken.isNotEmpty) {
+      return secureToken;
+    }
+
+    // Migrate any legacy plaintext SQLite token into encrypted storage.
     final row = await _db.getLocalProfileRow();
-    return row?.token;
+    final legacyToken = row?.token?.trim();
+    if (legacyToken != null && legacyToken.isNotEmpty) {
+      await _tokenStorage.writeToken(legacyToken);
+      await _db.setLocalProfile(row!.personId, token: null);
+      return legacyToken;
+    }
+    return null;
   }
 
   Future<void> clearLocalProfile() async {
     await _prepare();
+    await _tokenStorage.deleteToken();
     await _db.clearLocalProfile();
   }
 
-  /// Stores the Sanctum Bearer token from [AuthSessionResult] and binds
+  /// Stores the Sanctum Bearer token in encrypted platform storage and binds
   /// the linked [Person] (if returned by Laravel) as the active local profile.
   Future<Person?> saveAuthSession(AuthSessionResult session) async {
     await _prepare();
+    await _tokenStorage.writeToken(session.accessToken);
+
     if (session.linkedPerson != null) {
       await _db.savePerson(session.linkedPerson!, DateTime.now());
-      await _db.setLocalProfile(
-        session.linkedPerson!.id,
-        token: session.accessToken,
-      );
+      await _db.setLocalProfile(session.linkedPerson!.id, token: null);
       return session.linkedPerson;
     }
 
     final existingRow = await _db.getLocalProfileRow();
     if (existingRow != null) {
-      await _db.setLocalProfile(
-        existingRow.personId,
-        token: session.accessToken,
-      );
+      await _db.setLocalProfile(existingRow.personId, token: null);
       return getLocalProfile();
-    }
-
-    final allRows = await _db.getAllPersonRows();
-    if (allRows.isNotEmpty) {
-      await _db.setLocalProfile(allRows.first.id, token: session.accessToken);
-      return personDataToPerson(allRows.first);
     }
 
     return null;
@@ -90,6 +97,7 @@ class PersonRepository {
 
   Future<void> clearAuthToken() async {
     await _prepare();
+    await _tokenStorage.deleteToken();
     final existingRow = await _db.getLocalProfileRow();
     if (existingRow != null) {
       await _db.setLocalProfile(existingRow.personId, token: null);
@@ -234,7 +242,7 @@ class PersonRepository {
     );
 
     await _db.savePerson(updated, DateTime.now());
-    await _db.setLocalProfile(updated.id, token: effectiveToken);
+    await _db.setLocalProfile(updated.id, token: null);
     return updated;
   }
 
@@ -270,20 +278,48 @@ class PersonRepository {
     int perPage = 100,
   }) async {
     await _prepare();
-    final remote = await _apiService.fetchPersons(
-      search: search,
-      gender: gender,
-      status: status,
-      page: page,
-      perPage: perPage,
-    );
+    final isFullSync =
+        search == null && gender == null && status == null && page == 1;
+
+    final allRemote = <Person>[];
+    if (isFullSync) {
+      for (var currentPage = 1; currentPage <= 50; currentPage++) {
+        final batch = await _apiService.fetchPersons(
+          page: currentPage,
+          perPage: perPage,
+        );
+        allRemote.addAll(batch);
+        if (batch.length < perPage) break;
+      }
+    } else {
+      final batch = await _apiService.fetchPersons(
+        search: search,
+        gender: gender,
+        status: status,
+        page: page,
+        perPage: perPage,
+      );
+      allRemote.addAll(batch);
+    }
 
     final now = DateTime.now();
-    await _db.savePersons(remote, now);
-    if (search == null && gender == null && status == null) {
-      await _db.removeStalePersons(remote.map((p) => p.id).toList());
+    await _db.savePersons(allRemote, now);
+    if (isFullSync) {
+      await _db.removeStalePersons(allRemote.map((p) => p.id).toList());
     }
-    return remote;
+    return allRemote;
+  }
+
+  Future<Map<String, dynamic>?> fetchRemoteRelationship(
+    int personAId,
+    int personBId,
+  ) async {
+    final token = await getLocalProfileToken();
+    return _apiService.fetchRelationship(
+      personAId,
+      personBId,
+      token: token,
+    );
   }
 
   Future<DateTime?> getLastSyncedAt() async {

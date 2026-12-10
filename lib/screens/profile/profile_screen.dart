@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:family_tree_mobile/core/config/app_config.dart';
 import 'package:family_tree_mobile/features/auth/services/auth_api_service.dart';
 import 'package:family_tree_mobile/features/persons/models/person.dart';
 import 'package:family_tree_mobile/features/persons/repositories/person_repository.dart';
@@ -81,6 +82,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           backgroundColor: Color(0xFF2D6A4F),
         ),
       );
+      if (!AppConfig.enableDemoData) {
+        Navigator.of(context).pushNamedAndRemoveUntil('/auth', (_) => false);
+      }
     }
   }
 
